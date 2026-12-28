@@ -227,50 +227,48 @@
         </div>
 
         <div class="spotlight-stage" id="spotlightStage">
-          <!-- Texto gigante atrás do prato -->
+          <!-- Texto gigante atrás do card -->
           <div class="spotlight-bg-word" id="spotlightBgWord" aria-hidden="true">CAFREAL</div>
 
-          <div class="spotlight-visual" id="spotlightVisual">
-            <img id="spotlightImg" src="assets/frango-cafreal.jpg" alt="Frango à Cafreal" />
-          </div>
-
-          <div class="spotlight-info" id="spotlightInfo">
-            <p class="spotlight-cat" id="spotlightCat">
-              <span data-solar="fire-bold"></span>
-              <em>Na Brasa</em>
-            </p>
-            <h2 class="spotlight-title" id="spotlightTitle">Frango à Cafreal</h2>
-            <p class="spotlight-desc" id="spotlightDesc">
-              Meio frango grelhado lentamente sobre carvão natural, pincelado com alho, coentros, limão e piri-piri moçambicano.
-            </p>
-
-            <!-- Grelha técnica 3 colunas (MODE.) -->
-            <div class="spec-grid">
-              <div>
-                <small>Porção</small>
-                <strong id="spotlightServing">1 pessoa</strong>
-              </div>
-              <div>
-                <small>Preparo</small>
-                <strong id="spotlightPrep">20 min</strong>
-              </div>
-              <div>
-                <small>Preço</small>
-                <strong id="spotlightPrice">480 MT</strong>
-              </div>
+          <article class="spotlight-card" id="spotlightCard">
+            <div class="spotlight-visual" id="spotlightVisual">
+              <img id="spotlightImg" src="assets/frango-cafreal.jpg" alt="Frango à Cafreal" />
             </div>
 
-            <div class="spotlight-actions">
-              <button type="button" class="btn btn-ink" id="spotlightAddBtn">
-                <span data-solar="add-circle-bold"></span>
-                <span>Personalizar<span class="hide-xs"> &amp; Pedir</span></span>
-              </button>
-              <button type="button" class="btn btn-emerald" id="spotlightWaBtn">
-                <span data-solar="chat-round-call-bold"></span>
-                <span>WhatsApp<span class="hide-xs"> Directo</span></span>
-              </button>
+            <div class="spotlight-info" id="spotlightInfo">
+              <h2 class="spotlight-title" id="spotlightTitle">Frango à Cafreal</h2>
+              <p class="spotlight-desc" id="spotlightDesc">
+                Meio frango grelhado lentamente sobre carvão natural, pincelado com alho, coentros, limão e piri-piri moçambicano.
+              </p>
+
+              <!-- Grelha técnica 3 colunas (MODE.) -->
+              <div class="spec-grid">
+                <div>
+                  <small>Porção</small>
+                  <strong id="spotlightServing">1 pessoa</strong>
+                </div>
+                <div>
+                  <small>Preparo</small>
+                  <strong id="spotlightPrep">20 min</strong>
+                </div>
+                <div>
+                  <small>Preço</small>
+                  <strong id="spotlightPrice">480 MT</strong>
+                </div>
+              </div>
+
+              <div class="spotlight-actions">
+                <button type="button" class="btn btn-ink" id="spotlightAddBtn">
+                  <span data-solar="add-circle-bold"></span>
+                  <span>Personalizar<span class="hide-xs"> &amp; Pedir</span></span>
+                </button>
+                <button type="button" class="btn btn-emerald" id="spotlightWaBtn">
+                  <span data-solar="chat-round-call-bold"></span>
+                  <span>WhatsApp<span class="hide-xs"> Directo</span></span>
+                </button>
+              </div>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -284,15 +282,12 @@
             <h2 class="display-title">Todos os sabores da nossa cozinha.</h2>
           </div>
           <p class="catalog-lead">
-            Escolha a categoria, pesquise o seu prato favorito e monte o pedido em poucos segundos.
-            Enviamos a lista pronta para o nosso WhatsApp.
+            Escolha os seus pratos favoritos, personalize e envie a lista pronta para o nosso WhatsApp.
           </p>
         </div>
 
-        <!-- Tabs com sublinhado limpo (Don Molinico) + pesquisa -->
-        <div class="catalog-toolbar">
-          <div class="underline-tabs" id="categoryTabs" role="tablist" aria-label="Categorias"></div>
-
+        <!-- Barra limpa: pesquisa + botão ícone de filtro (abre modal toast) -->
+        <div class="catalog-toolbar-clean">
           <div class="search-wrap">
             <span class="search-icon" data-solar="rounded-magnifer-bold"></span>
             <input
@@ -302,15 +297,23 @@
               aria-label="Procurar prato"
             />
           </div>
+
+          <button
+            type="button"
+            class="filter-trigger-btn"
+            id="openFilterModalBtn"
+            aria-haspopup="dialog"
+            aria-controls="filterModal"
+          >
+            <span data-solar="tuning-2-bold"></span>
+            <span>Filtrar</span>
+            <span class="filter-count-badge" id="activeFilterCount" hidden>0</span>
+          </button>
         </div>
 
-        <!-- Filtros rápidos limpos sem pontos coloridos -->
-        <div class="swatch-filters" id="tagFilters" aria-label="Filtros rápidos">
-          <button type="button" class="swatch-chip active" data-tag="all">Todos</button>
-          <button type="button" class="swatch-chip" data-tag="popular">Mais pedidos</button>
-          <button type="button" class="swatch-chip" data-tag="spicy">Com piri-piri</button>
-          <button type="button" class="swatch-chip" data-tag="traditional">Tradicionais</button>
-          <button type="button" class="swatch-chip" data-tag="fresh">Fresco do dia</button>
+        <div class="active-filter-summary" id="activeFilterSummary" hidden>
+          <span id="activeFilterText"></span>
+          <button type="button" class="clear-inline-btn" id="clearActiveFiltersBtn">Limpar filtros</button>
         </div>
 
         <!-- Grelha de pratos -->
@@ -868,6 +871,54 @@
         </button>
       </div>
     </aside>
+  </div>
+
+  <!-- MODAL TOAST: Filtrar Cardápio -->
+  <div class="filter-toast-backdrop" id="filterModalBackdrop" hidden>
+    <div
+      class="filter-toast-modal"
+      id="filterModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="filterModalTitle"
+    >
+      <div class="filter-toast-handle" aria-hidden="true"></div>
+      <div class="filter-toast-head">
+        <div>
+          <h3 id="filterModalTitle">Filtrar Cardápio</h3>
+          <p>Escolha a categoria ou destaque desejado</p>
+        </div>
+        <button type="button" class="icon-btn" id="closeFilterModalBtn" aria-label="Fechar filtros">
+          <span data-solar="close-circle-bold"></span>
+        </button>
+      </div>
+
+      <div class="filter-toast-body">
+        <div class="filter-group">
+          <span class="filter-group-label">Categoria</span>
+          <div class="filter-modal-chips" id="modalCategoryTabs" role="radiogroup" aria-label="Categorias"></div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-group-label">Destaque</span>
+          <div class="filter-modal-chips" id="modalTagFilters" role="radiogroup" aria-label="Destaques">
+            <button type="button" class="modal-chip active" data-tag="all" role="radio" aria-checked="true">Todos</button>
+            <button type="button" class="modal-chip" data-tag="popular" role="radio" aria-checked="false">Mais pedidos</button>
+            <button type="button" class="modal-chip" data-tag="spicy" role="radio" aria-checked="false">Com piri-piri</button>
+            <button type="button" class="modal-chip" data-tag="traditional" role="radio" aria-checked="false">Tradicionais</button>
+            <button type="button" class="modal-chip" data-tag="fresh" role="radio" aria-checked="false">Fresco do dia</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-toast-foot">
+        <button type="button" class="btn btn-outline-ink" id="resetModalFiltersBtn">Limpar</button>
+        <button type="button" class="btn btn-crimson flex-1" id="applyModalFiltersBtn">
+          <span data-solar="check-circle-bold"></span>
+          <span id="applyFilterBtnText">Ver 10 pratos</span>
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- Notificações toast -->

@@ -268,6 +268,8 @@ const FAMILY_COMBO = {
 const state = {
   activeCategory: "all",
   activeTag: "all",
+  pendingCategory: "all",
+  pendingTag: "all",
   searchQuery: "",
   deliveryMode: "entrega",
   spotlightMode: "brasa",
@@ -466,28 +468,24 @@ function renderSpotlight(modeKey, animate = true) {
     btn.setAttribute("aria-selected", String(active));
   });
 
-  const visual = document.getElementById("spotlightVisual");
-  const info = document.getElementById("spotlightInfo");
+  const card = document.getElementById("spotlightCard");
   const bgWord = document.getElementById("spotlightBgWord");
 
   const applyContent = () => {
     bgWord.textContent = mode.bgWord;
     document.getElementById("spotlightImg").src = dish.image;
     document.getElementById("spotlightImg").alt = dish.name;
-    document.getElementById("spotlightCat").innerHTML = `${solarIcon(mode.icon)}<em>${mode.label}</em>`;
     document.getElementById("spotlightTitle").textContent = dish.name.replace(/\s*\(.*\)/, "");
     document.getElementById("spotlightDesc").textContent = dish.description;
     document.getElementById("spotlightServing").textContent = dish.serving;
     document.getElementById("spotlightPrep").textContent = dish.prepTime;
     document.getElementById("spotlightPrice").textContent = formatMT(dish.price);
-    visual.classList.remove("switching");
-    info.classList.remove("switching");
+    if (card) card.classList.remove("switching");
   };
 
   if (animate) {
-    visual.classList.add("switching");
-    info.classList.add("switching");
-    setTimeout(applyContent, 240);
+    if (card) card.classList.add("switching");
+    setTimeout(applyContent, 220);
   } else {
     applyContent();
   }
@@ -531,34 +529,96 @@ function wireStaticLinks() {
   document.querySelectorAll(".js-catering-whatsapp").forEach((a) => (a.href = cateringUrl));
 }
 
-function renderCategoryTabs() {
-  const container = document.getElementById("categoryTabs");
-  container.innerHTML = CATEGORIES.map((cat) => {
-    const count =
-      cat.id === "all" ? MENU_ITEMS.length : MENU_ITEMS.filter((i) => i.category === cat.id).length;
-    const active = state.activeCategory === cat.id;
-    return `
-      <button type="button" role="tab" aria-selected="${active}" class="cat-tab${active ? " active" : ""}" data-category="${cat.id}">
-        ${cat.label} <span class="cat-count">${count}</span>
-      </button>
-    `;
-  }).join("");
-}
+const TAG_LABELS = {
+  all: "Todos",
+  popular: "Mais pedidos",
+  spicy: "Com piri-piri",
+  traditional: "Tradicionais",
+  fresh: "Fresco do dia"
+};
 
-function renderMenuGrid() {
-  const grid = document.getElementById("menuGrid");
-  const empty = document.getElementById("menuEmpty");
-  const q = normalizeText(state.searchQuery.trim());
-
-  const filtered = MENU_ITEMS.filter((d) => {
-    if (state.activeCategory !== "all" && d.category !== state.activeCategory) return false;
-    if (state.activeTag !== "all" && !d.tags.includes(state.activeTag)) return false;
+function getFilteredDishes(cat = state.activeCategory, tag = state.activeTag, queryStr = state.searchQuery) {
+  const q = normalizeText(String(queryStr || "").trim());
+  return MENU_ITEMS.filter((d) => {
+    if (cat !== "all" && d.category !== cat) return false;
+    if (tag !== "all" && !d.tags.includes(tag)) return false;
     if (q) {
       const hay = normalizeText(`${d.name} ${d.description} ${getCategoryLabel(d.category)}`);
       return hay.includes(q);
     }
     return true;
   });
+}
+
+function renderFilterModalOptions() {
+  const catWrap = document.getElementById("modalCategoryTabs");
+  if (catWrap) {
+    catWrap.innerHTML = CATEGORIES.map((cat) => {
+      const count =
+        cat.id === "all" ? MENU_ITEMS.length : MENU_ITEMS.filter((i) => i.category === cat.id).length;
+      const active = state.pendingCategory === cat.id;
+      return `
+        <button type="button" role="radio" aria-checked="${active}" class="modal-chip${active ? " active" : ""}" data-category="${cat.id}">
+          ${cat.label} <span class="chip-count">${count}</span>
+        </button>
+      `;
+    }).join("");
+  }
+
+  document.querySelectorAll("#modalTagFilters .modal-chip").forEach((chip) => {
+    const active = chip.dataset.tag === state.pendingTag;
+    chip.classList.toggle("active", active);
+    chip.setAttribute("aria-checked", String(active));
+  });
+
+  const matchingCount = getFilteredDishes(state.pendingCategory, state.pendingTag, state.searchQuery).length;
+  const applyText = document.getElementById("applyFilterBtnText");
+  if (applyText) {
+    applyText.textContent = matchingCount === 1 ? "Ver 1 prato" : `Ver ${matchingCount} pratos`;
+  }
+}
+
+function updateFilterUI() {
+  const parts = [];
+  if (state.activeCategory !== "all") parts.push(getCategoryLabel(state.activeCategory));
+  if (state.activeTag !== "all") parts.push(TAG_LABELS[state.activeTag] || state.activeTag);
+
+  const badge = document.getElementById("activeFilterCount");
+  const summary = document.getElementById("activeFilterSummary");
+  const summaryText = document.getElementById("activeFilterText");
+
+  if (badge) {
+    badge.hidden = parts.length === 0;
+    badge.textContent = String(parts.length);
+  }
+  if (summary && summaryText) {
+    summary.hidden = parts.length === 0;
+    summaryText.textContent = `Filtro activo: ${parts.join(" · ")}`;
+  }
+}
+
+function openFilterModal() {
+  state.pendingCategory = state.activeCategory;
+  state.pendingTag = state.activeTag;
+  renderFilterModalOptions();
+  document.getElementById("filterModalBackdrop").hidden = false;
+  document.body.classList.add("no-scroll");
+}
+
+function closeFilterModal() {
+  document.getElementById("filterModalBackdrop").hidden = true;
+  if (
+    document.getElementById("dishModalBackdrop").hidden &&
+    document.getElementById("cartDrawerBackdrop").hidden
+  ) {
+    document.body.classList.remove("no-scroll");
+  }
+}
+
+function renderMenuGrid() {
+  const grid = document.getElementById("menuGrid");
+  const empty = document.getElementById("menuEmpty");
+  const filtered = getFilteredDishes();
 
   if (filtered.length === 0) {
     grid.innerHTML = "";
@@ -1010,34 +1070,54 @@ function bindEvents() {
     document.querySelectorAll(".story-slide").forEach((s) => s.classList.toggle("active", s.dataset.slide === idx));
   });
 
-  // Catalog filters
-  document.getElementById("categoryTabs").addEventListener("click", (e) => {
-    const btn = e.target.closest(".cat-tab");
-    if (!btn) return;
-    state.activeCategory = btn.dataset.category;
-    renderCategoryTabs();
+  // Filter modal toast & search
+  const resetAllFilters = () => {
+    state.activeCategory = "all";
+    state.activeTag = "all";
+    state.pendingCategory = "all";
+    state.pendingTag = "all";
+    state.searchQuery = "";
+    document.getElementById("menuSearch").value = "";
+    updateFilterUI();
+    renderFilterModalOptions();
     renderMenuGrid();
+  };
+
+  document.getElementById("openFilterModalBtn").addEventListener("click", openFilterModal);
+  document.getElementById("closeFilterModalBtn").addEventListener("click", closeFilterModal);
+  document.getElementById("filterModalBackdrop").addEventListener("click", (e) => {
+    if (e.target.id === "filterModalBackdrop") closeFilterModal();
   });
-  document.getElementById("tagFilters").addEventListener("click", (e) => {
-    const chip = e.target.closest(".swatch-chip");
+  document.getElementById("modalCategoryTabs").addEventListener("click", (e) => {
+    const chip = e.target.closest(".modal-chip");
     if (!chip) return;
-    state.activeTag = chip.dataset.tag;
-    document.querySelectorAll(".swatch-chip").forEach((c) => c.classList.toggle("active", c === chip));
-    renderMenuGrid();
+    state.pendingCategory = chip.dataset.category;
+    renderFilterModalOptions();
   });
+  document.getElementById("modalTagFilters").addEventListener("click", (e) => {
+    const chip = e.target.closest(".modal-chip");
+    if (!chip) return;
+    state.pendingTag = chip.dataset.tag;
+    renderFilterModalOptions();
+  });
+  document.getElementById("resetModalFiltersBtn").addEventListener("click", () => {
+    state.pendingCategory = "all";
+    state.pendingTag = "all";
+    renderFilterModalOptions();
+  });
+  document.getElementById("applyModalFiltersBtn").addEventListener("click", () => {
+    state.activeCategory = state.pendingCategory;
+    state.activeTag = state.pendingTag;
+    updateFilterUI();
+    renderMenuGrid();
+    closeFilterModal();
+  });
+  document.getElementById("clearActiveFiltersBtn").addEventListener("click", resetAllFilters);
   document.getElementById("menuSearch").addEventListener("input", (e) => {
     state.searchQuery = e.target.value;
     renderMenuGrid();
   });
-  document.getElementById("resetFiltersBtn").addEventListener("click", () => {
-    state.activeCategory = "all";
-    state.activeTag = "all";
-    state.searchQuery = "";
-    document.getElementById("menuSearch").value = "";
-    document.querySelectorAll(".swatch-chip").forEach((c) => c.classList.toggle("active", c.dataset.tag === "all"));
-    renderCategoryTabs();
-    renderMenuGrid();
-  });
+  document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
 
   // Menu cards
   const grid = document.getElementById("menuGrid");
@@ -1186,7 +1266,8 @@ function bindEvents() {
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      if (!document.getElementById("dishModalBackdrop").hidden) closeDishModal();
+      if (!document.getElementById("filterModalBackdrop").hidden) closeFilterModal();
+      else if (!document.getElementById("dishModalBackdrop").hidden) closeDishModal();
       else if (!document.getElementById("cartDrawerBackdrop").hidden) closeCartDrawer();
       else if (!mobileDrawer.hidden) closeMobile();
     }
@@ -1199,7 +1280,8 @@ document.addEventListener("DOMContentLoaded", () => {
   renderZones();
   updateOpenStatus();
   renderSpotlight("brasa", false);
-  renderCategoryTabs();
+  renderFilterModalOptions();
+  updateFilterUI();
   renderMenuGrid();
   renderCart();
   bindEvents();
