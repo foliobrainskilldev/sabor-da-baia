@@ -159,15 +159,19 @@ button {
 }
 
 .preloader-crest {
-  width: 68px;
-  height: 68px;
-  border-radius: 18px;
-  background: var(--saffron);
-  color: var(--crimson);
+  width: 96px;
+  height: 96px;
+  border-radius: 0;
+  background: transparent;
   display: grid;
   place-items: center;
-  font-size: 2rem;
   animation: flamePulse 0.9s ease-in-out infinite alternate;
+}
+
+.preloader-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 @keyframes flamePulse {
@@ -539,13 +543,20 @@ button {
 }
 
 .crest-icon {
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  background: var(--saffron);
-  color: var(--crimson);
-  font-size: 0.9rem;
+  width: 30px;
+  height: 30px;
+  border-radius: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
   flex-shrink: 0;
+}
+
+.crest-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .crest-wordmark {
@@ -578,7 +589,7 @@ button {
 .site-header.scrolled .crest-badge {
   align-self: center;
   border-radius: 12px;
-  padding: 0.45rem;
+  padding: 0.36rem;
 }
 
 .site-header.scrolled .crest-wordmark {
@@ -588,9 +599,8 @@ button {
 }
 
 .site-header.scrolled .crest-icon {
-  width: 30px;
-  height: 30px;
-  font-size: 1.08rem;
+  width: 34px;
+  height: 34px;
 }
 
 .header-utils {
@@ -794,6 +804,19 @@ button {
   text-align: center;
 }
 
+.hero-logo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: clamp(0.45rem, 1.4vw, 0.85rem);
+}
+
+.hero-logo-mark {
+  width: clamp(58px, 8vw, 84px);
+  height: clamp(58px, 8vw, 84px);
+  object-fit: contain;
+  display: block;
+}
+
 .hero-kicker {
   display: inline-flex;
   flex-wrap: wrap;
@@ -957,12 +980,19 @@ body.loaded .hero-photo {
 }
 
 .stamp-center {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--crimson);
-  color: var(--saffron);
-  font-size: 1.4rem;
+  width: 52px;
+  height: 52px;
+  border-radius: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+
+.stamp-logo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .hero-overlay-copy {
@@ -2394,6 +2424,14 @@ body.loaded .hero-photo {
   grid-template-columns: 1.3fr 0.8fr 1fr;
   gap: 2.5rem;
   padding: 3.5rem 0 2rem;
+}
+
+.footer-logo-mark {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 0.9rem;
 }
 
 .footer-mini-tag {
