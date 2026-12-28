@@ -629,13 +629,6 @@ function renderMenuGrid() {
   empty.hidden = true;
   grid.innerHTML = filtered
     .map((dish, idx) => {
-      const badges = dish.tags
-        .slice(0, 2)
-        .map(getBadgeInfo)
-        .filter(Boolean)
-        .map((b) => `<span class="badge ${b.cls}">${solarIcon(b.icon)}${b.label}</span>`)
-        .join("");
-
       return `
         <article class="dish-row" style="animation-delay:${Math.min(idx * 45, 270)}ms">
           <div class="dish-thumb js-open-dish" data-dish-id="${dish.id}" role="button" tabindex="0" aria-label="Personalizar ${dish.name}">
@@ -645,7 +638,6 @@ function renderMenuGrid() {
           <div class="dish-content">
             <div class="dish-meta-row">
               <span class="dish-cat-label">${getCategoryLabel(dish.category)} · ${dish.prepTime} · ${dish.serving}</span>
-              <div class="dish-inline-badges">${badges}</div>
             </div>
             <h3 class="dish-title js-open-dish" data-dish-id="${dish.id}">${dish.name}</h3>
             <p class="dish-desc">${dish.description}</p>
@@ -692,11 +684,7 @@ function openDishModal(dishId) {
   document.getElementById("dishNotesInput").value = "";
   document.getElementById("modalQtyValue").textContent = "1";
 
-  document.getElementById("modalDishBadges").innerHTML = dish.tags
-    .map(getBadgeInfo)
-    .filter(Boolean)
-    .map((b) => `<span class="badge ${b.cls}">${solarIcon(b.icon)}${b.label}</span>`)
-    .join("");
+  document.getElementById("modalDishBadges").innerHTML = "";
 
   const sidesFs = document.getElementById("sidesFieldset");
   const sidesList = document.getElementById("sidesList");
@@ -1278,7 +1266,6 @@ document.addEventListener("DOMContentLoaded", () => {
   hydrateSolarIcons(document);
   wireStaticLinks();
   renderZones();
-  updateOpenStatus();
   renderSpotlight("brasa", false);
   renderFilterModalOptions();
   updateFilterUI();
