@@ -2,7 +2,7 @@
 <html lang="pt-MZ">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Sabor da Baía — Takeaway Moçambicano · Maputo</title>
   <meta
     name="description"
@@ -501,8 +501,15 @@
             <h3>Pague como preferir em Moçambique</h3>
             <p>Aceitamos <strong>M-Pesa</strong>, <strong>e-Mola</strong>, <strong>M-Kesh</strong>, <strong>POS / Cartão</strong> e <strong>Dinheiro</strong> na entrega ou levantamento.</p>
           </div>
-          <div class="row-icons" aria-hidden="true">
-            <span class="pill-ico"><i data-solar="wallet-money-bold"></i> M-Pesa</span>
+          <div class="row-icons" aria-label="Métodos de pagamento aceites">
+            <span class="pay-logo-pill">
+              <img src="assets/logo-mpesa.png" alt="M-Pesa" />
+              <span>M-Pesa</span>
+            </span>
+            <span class="pay-logo-pill">
+              <img src="assets/logo-emola.png" alt="e-Mola" />
+              <span>e-Mola</span>
+            </span>
             <span class="pill-ico"><i data-solar="card-bold"></i> POS</span>
           </div>
         </div>
@@ -547,7 +554,7 @@
               <span class="loc-ico" data-solar="phone-calling-rounded-bold"></span>
               <div>
                 <small>WhatsApp &amp; Telefone</small>
-                <strong id="displayPhone">+258 84 000 0000</strong>
+                <strong id="displayPhone">+258 83 475 1328</strong>
               </div>
             </li>
             <li>
@@ -558,6 +565,15 @@
               </div>
             </li>
           </ul>
+
+          <div class="loc-payments" aria-label="Pagamentos aceites">
+            <small>Pagamentos móveis &amp; balcão</small>
+            <div class="pay-logos-row">
+              <img src="assets/logo-mpesa.png" alt="M-Pesa" class="pay-logo-sq" title="M-Pesa" />
+              <img src="assets/logo-emola.png" alt="e-Mola" class="pay-logo-sq" title="e-Mola" />
+              <span class="pay-text-chip">M-Kesh · POS · Dinheiro</span>
+            </div>
+          </div>
 
           <div class="loc-actions">
             <a href="#" class="btn btn-emerald js-general-whatsapp" target="_blank" rel="noopener noreferrer">
@@ -607,6 +623,10 @@
       <div class="footer-col-brand">
         <p class="footer-mini-tag">Takeaway · Grelhados · Maputo</p>
         <p>Sabores moçambicanos preparados na brasa todos os dias com ingredientes frescos locais.</p>
+        <div class="footer-pay-logos" aria-label="Aceitamos M-Pesa e e-Mola">
+          <img src="assets/logo-mpesa.png" alt="M-Pesa" class="pay-logo-sq sm" />
+          <img src="assets/logo-emola.png" alt="e-Mola" class="pay-logo-sq sm" />
+        </div>
       </div>
       <div class="footer-col">
         <h4>Explorar</h4>
@@ -619,7 +639,7 @@
         <h4>Pedidos</h4>
         <span>Av. 24 de Julho, nº 1420</span>
         <span>Todos os dias · 11h00 – 22h00</span>
-        <a href="#" class="js-general-whatsapp" target="_blank" rel="noopener noreferrer">+258 84 000 0000</a>
+        <a href="#" class="js-general-whatsapp" target="_blank" rel="noopener noreferrer">+258 83 475 1328</a>
       </div>
     </div>
     <div class="container footer-giant" aria-hidden="true">SABOR DA BAÍA</div>
@@ -822,7 +842,13 @@
             </div>
 
             <div class="field">
-              <label for="paymentMethod">Método de pagamento</label>
+              <div class="field-label-row">
+                <label for="paymentMethod">Método de pagamento</label>
+                <span class="mini-pay-logos" aria-hidden="true">
+                  <img src="assets/logo-mpesa.png" alt="M-Pesa" />
+                  <img src="assets/logo-emola.png" alt="e-Mola" />
+                </span>
+              </div>
               <select id="paymentMethod">
                 <option value="M-Pesa">M-Pesa</option>
                 <option value="e-Mola">e-Mola</option>

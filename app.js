@@ -5,9 +5,9 @@
 
 const CONFIG = {
   brandName: "Sabor da Baía",
-  // Altere este número para o WhatsApp real do seu takeaway (sem espaços nem "+")
-  whatsappNumber: "258840000000",
-  displayPhone: "+258 84 000 0000",
+  // Número principal de WhatsApp do takeaway
+  whatsappNumber: "258834751328",
+  displayPhone: "+258 83 475 1328",
   address: "Av. 24 de Julho, nº 1420 — Polana Cimento, Maputo",
   currency: "MT",
   openHour: 11,
@@ -580,31 +580,32 @@ function renderMenuGrid() {
         .join("");
 
       return `
-        <article class="dish-card" style="animation-delay:${Math.min(idx * 55, 330)}ms">
-          <div class="dish-media js-open-dish" data-dish-id="${dish.id}" role="button" tabindex="0" aria-label="Personalizar ${dish.name}">
+        <article class="dish-row" style="animation-delay:${Math.min(idx * 45, 270)}ms">
+          <div class="dish-thumb js-open-dish" data-dish-id="${dish.id}" role="button" tabindex="0" aria-label="Personalizar ${dish.name}">
             <img src="${dish.image}" alt="${dish.name}" />
-            <div class="dish-badges">${badges}</div>
           </div>
-          <div class="dish-body">
-            <div class="dish-meta">
-              <span>${getCategoryLabel(dish.category)}</span>
-              <span>${dish.prepTime}</span>
+
+          <div class="dish-content">
+            <div class="dish-meta-row">
+              <span class="dish-cat-label">${getCategoryLabel(dish.category)} · ${dish.prepTime} · ${dish.serving}</span>
+              <div class="dish-inline-badges">${badges}</div>
             </div>
             <h3 class="dish-title js-open-dish" data-dish-id="${dish.id}">${dish.name}</h3>
             <p class="dish-desc">${dish.description}</p>
-            <div class="dish-foot">
-              <div class="dish-price">
-                <strong>${formatMT(dish.price)}</strong>
-                <span>${dish.serving}</span>
-              </div>
-              <div class="dish-btns">
-                <button type="button" class="btn-card-add js-open-dish" data-dish-id="${dish.id}">
-                  ${solarIcon("add-circle-bold")} Pedir
-                </button>
-                <button type="button" class="icon-wa-round js-quick-wa" data-dish-id="${dish.id}" aria-label="Pedir ${dish.name} no WhatsApp" title="WhatsApp directo">
-                  ${solarIcon("chat-round-call-bold")}
-                </button>
-              </div>
+          </div>
+
+          <div class="dish-side">
+            <div class="dish-btns">
+              <button type="button" class="btn-card-add js-open-dish" data-dish-id="${dish.id}">
+                ${solarIcon("add-circle-bold")} Pedir
+              </button>
+              <button type="button" class="icon-wa-round js-quick-wa" data-dish-id="${dish.id}" aria-label="Pedir ${dish.name} no WhatsApp" title="WhatsApp directo">
+                ${solarIcon("chat-round-call-bold")}
+              </button>
+            </div>
+            <div class="dish-price-mark">
+              <strong>${formatMT(dish.price)}</strong>
+              <span class="price-underline" aria-hidden="true"></span>
             </div>
           </div>
         </article>
@@ -1055,7 +1056,7 @@ function bindEvents() {
   });
   grid.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
-      const open = e.target.closest(".dish-media.js-open-dish");
+      const open = e.target.closest(".dish-thumb.js-open-dish");
       if (open) {
         e.preventDefault();
         openDishModal(open.dataset.dishId);
