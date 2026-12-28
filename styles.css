@@ -1239,7 +1239,7 @@ body.loaded .hero-photo {
    ============================================================ */
 .catalog-section {
   background: var(--cream);
-  padding: clamp(4rem, 7vw, 6rem) 0;
+  padding: clamp(4rem, 7vw, 6rem) 0 0;
 }
 
 .catalog-header {
@@ -1798,16 +1798,17 @@ body.loaded .hero-photo {
   color: var(--crimson);
 }
 
-/* Combo Banner */
+/* Combo Banner — bordas encostando nas laterais */
 .combo-card {
-  margin-top: 3.2rem;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  width: 100%;
   display: grid;
   grid-template-columns: 1fr 1.18fr;
   background: var(--ink);
   color: var(--cream);
-  border-radius: 26px;
+  border-radius: 0;
   overflow: hidden;
-  box-shadow: var(--shadow-lg);
+  box-shadow: none;
 }
 
 .combo-media {
@@ -2008,18 +2009,22 @@ body.loaded .hero-photo {
 
 .story-controls {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
+  flex-direction: column;
+  align-items: stretch;
+  width: min(230px, 100%);
+  gap: 0.6rem;
   margin: 2rem 0 1.8rem;
 }
 
 .story-tab {
-  padding: 0.45rem 0.95rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.62rem 1.05rem;
   border-radius: var(--radius-pill);
   border: 1.5px solid rgba(250, 244, 230, 0.35);
   background: transparent;
   color: var(--cream);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
