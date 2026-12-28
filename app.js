@@ -1,18 +1,18 @@
 /* ============================================================
-   Sabor da Baía — Takeaway Moçambicano
-   Configuração central, catálogo e motor de pedidos via WhatsApp
+   Sabor da Baía v2 — Catálogo, Palco de Sabores & WhatsApp
+   Ícones genuínos Solar Bold (solar-icons.js)
    ============================================================ */
 
 const CONFIG = {
   brandName: "Sabor da Baía",
-  // Altere este número para o WhatsApp real do seu restaurante (código do país + número, sem espaços ou "+")
+  // Altere este número para o WhatsApp real do seu takeaway (sem espaços nem "+")
   whatsappNumber: "258840000000",
   displayPhone: "+258 84 000 0000",
-  address: "Av. 24 de Julho, nº 1420 — Bairro da Polana Cimento, Maputo",
+  address: "Av. 24 de Julho, nº 1420 — Polana Cimento, Maputo",
   currency: "MT",
   openHour: 11,
   closeHour: 22,
-  storageKey: "sabor_da_baia_cart_v1",
+  storageKey: "sabor_da_baia_cart_v2",
   deliveryZones: [
     { id: "polana", name: "Polana Cimento", fee: 100, eta: "20–30 min" },
     { id: "sommerschield", name: "Sommerschield", fee: 120, eta: "25–35 min" },
@@ -29,7 +29,7 @@ const CATEGORIES = [
   { id: "all", label: "Todos" },
   { id: "brasa", label: "Na Brasa" },
   { id: "marisco", label: "Marisco & Peixe" },
-  { id: "classicos", label: "Clássicos da Terra" },
+  { id: "classicos", label: "Clássicos" },
   { id: "lanches", label: "Lanches & Petiscos" },
   { id: "bebidas", label: "Bebidas & Doces" }
 ];
@@ -176,7 +176,7 @@ const MENU_ITEMS = [
     image: "assets/chamussas-petiscos.jpg",
     tags: ["spicy", "traditional"],
     description:
-      "5 chamussas douradas e bem recheadas (carne ou legumes) e 5 badjias fofas de feijão-nhemba, servidas com molho piri-piri da casa e limão.",
+      "5 chamussas douradas bem recheadas e 5 badjias fofas de feijão-nhemba, servidas com molho piri-piri da casa e limão.",
     hasSpice: true,
     sides: ["Mistas (carne + legumes)", "Só carne de vaca", "Só frango", "Vegetariano (legumes)"],
     extras: [
@@ -194,12 +194,10 @@ const MENU_ITEMS = [
     image: "assets/sumos-naturais.jpg",
     tags: ["fresh"],
     description:
-      "Espremido diariamente sem conservantes. Escolha entre o nosso refrescante sumo de caju, manga doce da época ou maracujá com hortelã.",
+      "Espremido diariamente sem conservantes. Escolha entre sumo de caju, manga doce da época ou maracujá com hortelã.",
     hasSpice: false,
     sides: ["Sumo de Caju", "Sumo de Manga", "Sumo de Maracujá"],
-    extras: [
-      { id: "garrafa-extra", label: "Levar garrafa de 1 Litro (+250 MT)", price: 250 }
-    ]
+    extras: [{ id: "garrafa-extra", label: "Garrafa familiar de 1 Litro", price: 250 }]
   },
   {
     id: "bolo-polana",
@@ -214,11 +212,44 @@ const MENU_ITEMS = [
       "Clássico da doçaria de Maputo: bolo húmido de castanha de caju torrada, batata fina e raspa perfumada de citrinos.",
     hasSpice: false,
     sides: [],
-    extras: [
-      { id: "castanha-extra", label: "Punhado de castanha de caju torrada", price: 80 }
-    ]
+    extras: [{ id: "castanha-extra", label: "Castanha de caju torrada extra", price: 80 }]
   }
 ];
+
+const SPOTLIGHT_MODES = {
+  brasa: {
+    dishId: "frango-cafreal",
+    bgWord: "CAFREAL",
+    accent: "#d40424",
+    icon: "fire-bold",
+    label: "Na Brasa",
+    tags: ["Carvão natural", "Piri-piri da casa", "20 min"]
+  },
+  marisco: {
+    dishId: "caril-camarao",
+    bgWord: "CAMARÃO",
+    accent: "#1b49d4",
+    icon: "sparkles-bold",
+    label: "Marisco Fresco",
+    tags: ["Leite de coco", "Mercado do Peixe", "25 min"]
+  },
+  matapa: {
+    dishId: "matapa-xima",
+    bgWord: "MATAPA",
+    accent: "#0e6e46",
+    icon: "leaf-bold",
+    label: "Tradição da Terra",
+    tags: ["Amendoim moído", "Xima cremosa", "15 min"]
+  },
+  petiscos: {
+    dishId: "chamussas-badjias",
+    bgWord: "PETISCOS",
+    accent: "#1c130e",
+    icon: "bolt-bold",
+    label: "Para Partilhar",
+    tags: ["10 unidades", "Bem crocantes", "12 min"]
+  }
+};
 
 const FAMILY_COMBO = {
   id: "caixa-familiar-baia",
@@ -232,24 +263,24 @@ const FAMILY_COMBO = {
 };
 
 /* ============================================================
-   Estado da aplicação
+   Estado
    ============================================================ */
 const state = {
   activeCategory: "all",
   activeTag: "all",
   searchQuery: "",
   deliveryMode: "entrega",
+  spotlightMode: "brasa",
   cart: loadCart(),
   currentModalDish: null,
   modalQty: 1
 };
 
 /* ============================================================
-   Helpers utilitários
+   Helpers
    ============================================================ */
-function formatMT(value) {
-  const num = Number(value) || 0;
-  return `${num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")} ${CONFIG.currency}`;
+function formatMT(val) {
+  return `${(Number(val) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")} ${CONFIG.currency}`;
 }
 
 function normalizeText(str) {
@@ -264,29 +295,22 @@ function buildWhatsappUrl(message) {
 }
 
 function getCategoryLabel(catId) {
-  const found = CATEGORIES.find((c) => c.id === catId);
-  return found ? found.label : catId;
+  return CATEGORIES.find((c) => c.id === catId)?.label || catId;
 }
 
 function getBadgeInfo(tag) {
-  switch (tag) {
-    case "popular":
-      return { label: "Mais pedido", className: "badge-popular" };
-    case "spicy":
-      return { label: "Picante", className: "badge-spicy" };
-    case "traditional":
-      return { label: "Tradicional", className: "badge-traditional" };
-    case "fresh":
-      return { label: "Fresco do dia", className: "badge-fresh" };
-    default:
-      return null;
-  }
+  const map = {
+    popular: { label: "Top", icon: "star-bold", cls: "badge-popular" },
+    spicy: { label: "Picante", icon: "fire-bold", cls: "badge-spicy" },
+    traditional: { label: "Clássico", icon: "crown-star-bold", cls: "badge-traditional" },
+    fresh: { label: "Fresco", icon: "leaf-bold", cls: "badge-fresh" }
+  };
+  return map[tag] || null;
 }
 
 function loadCart() {
   try {
-    const raw = localStorage.getItem(CONFIG.storageKey);
-    const parsed = raw ? JSON.parse(raw) : [];
+    const parsed = JSON.parse(localStorage.getItem(CONFIG.storageKey) || "[]");
     return Array.isArray(parsed) ? parsed : [];
   } catch {
     return [];
@@ -296,9 +320,7 @@ function loadCart() {
 function saveCart() {
   try {
     localStorage.setItem(CONFIG.storageKey, JSON.stringify(state.cart));
-  } catch {
-    // Sem acesso a localStorage
-  }
+  } catch {}
 }
 
 function getSelectedZone() {
@@ -307,65 +329,175 @@ function getSelectedZone() {
   return CONFIG.deliveryZones.find((z) => z.id === id) || CONFIG.deliveryZones[0];
 }
 
-function computeCartTotals() {
-  const subtotal = state.cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
-  const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+function computeTotals() {
+  const subtotal = state.cart.reduce((s, item) => s + item.unitPrice * item.qty, 0);
+  const totalQty = state.cart.reduce((s, item) => s + item.qty, 0);
   const zone = getSelectedZone();
   const deliveryFee = state.deliveryMode === "entrega" && totalQty > 0 ? zone.fee : 0;
-  const grandTotal = subtotal + deliveryFee;
-  return { subtotal, totalQty, deliveryFee, grandTotal, zone };
+  return { subtotal, totalQty, deliveryFee, grandTotal: subtotal + deliveryFee, zone };
 }
 
-function showToast(message, variant = "default") {
+function showToast(msg, type = "default") {
   const region = document.getElementById("toastRegion");
   if (!region) return;
-  const toast = document.createElement("div");
-  toast.className = `toast${variant === "wa" ? " toast-wa" : ""}`;
-  toast.textContent = message;
-  region.appendChild(toast);
+  const el = document.createElement("div");
+  el.className = `toast${type === "wa" ? " wa" : ""}`;
+  el.innerHTML = `${solarIcon(type === "wa" ? "chat-round-call-bold" : "check-circle-bold")}<span>${msg}</span>`;
+  region.appendChild(el);
   setTimeout(() => {
-    toast.style.opacity = "0";
-    toast.style.transition = "opacity 0.25s ease";
-    setTimeout(() => toast.remove(), 260);
+    el.style.opacity = "0";
+    el.style.transform = "translateY(8px)";
+    el.style.transition = "all 0.25s ease";
+    setTimeout(() => el.remove(), 260);
   }, 2400);
+}
+
+/* ============================================================
+   Preloader & Scroll Animations
+   ============================================================ */
+function initPreloader() {
+  const preloader = document.getElementById("preloader");
+  const bar = document.getElementById("preloaderProgress");
+  if (!preloader) {
+    document.body.classList.add("loaded");
+    return;
+  }
+  requestAnimationFrame(() => {
+    if (bar) bar.style.width = "100%";
+  });
+  setTimeout(() => {
+    preloader.classList.add("done");
+    document.body.classList.add("loaded");
+  }, 550);
+  setTimeout(() => preloader.remove(), 1400);
+}
+
+function initScrollRevealAndChapters() {
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    reveals.forEach((el) => io.observe(el));
+
+    // Chapter rail active state
+    const dots = document.querySelectorAll(".chapter-dot");
+    const sections = Array.from(dots)
+      .map((d) => document.getElementById(d.dataset.section))
+      .filter(Boolean);
+
+    const chapterObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            dots.forEach((d) => d.classList.toggle("active", d.dataset.section === id));
+          }
+        });
+      },
+      { rootMargin: "-40% 0px -45% 0px" }
+    );
+    sections.forEach((sec) => chapterObs.observe(sec));
+  } else {
+    reveals.forEach((el) => el.classList.add("in-view"));
+  }
 }
 
 /* ============================================================
    Horário ao vivo de Maputo (UTC+2)
    ============================================================ */
 function updateOpenStatus() {
-  const box = document.getElementById("liveStatusBox");
-  const text = document.getElementById("statusText");
-  const heroStatus = document.getElementById("heroOpenStatus");
-
   let hour = 12;
   try {
-    const maputoHour = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Africa/Maputo",
-      hour: "2-digit",
-      hour12: false
-    }).format(new Date());
-    hour = parseInt(maputoHour, 10);
+    hour = parseInt(
+      new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Africa/Maputo",
+        hour: "2-digit",
+        hour12: false
+      }).format(new Date()),
+      10
+    );
   } catch {
     hour = new Date().getHours();
   }
 
   const isOpen = hour >= CONFIG.openHour && hour < CONFIG.closeHour;
-  if (box && text) {
-    box.classList.toggle("closed", !isOpen);
-    text.textContent = isOpen
-      ? `Aberto agora em Maputo · até às ${CONFIG.closeHour}h00`
-      : `Fechado de momento · reabre às ${CONFIG.openHour}h00`;
-  }
+  const heroStatus = document.getElementById("heroOpenStatus");
+  const liveBox = document.getElementById("liveStatusBox");
+  const liveText = document.getElementById("statusText");
+
   if (heroStatus) {
+    heroStatus.classList.toggle("closed", !isOpen);
     heroStatus.textContent = isOpen
       ? `Aberto agora · até às ${CONFIG.closeHour}h00`
-      : `Abre às ${CONFIG.openHour}h00 · 11h00 – 22h00`;
+      : `Fechado · reabre às ${CONFIG.openHour}h00`;
+  }
+  if (liveBox && liveText) {
+    liveBox.classList.toggle("closed", !isOpen);
+    liveText.textContent = isOpen
+      ? `Aberto agora em Maputo`
+      : `Reabre às ${CONFIG.openHour}h00`;
   }
 }
 
 /* ============================================================
-   Renderização inicial das secções estáticas/configuráveis
+   Palco de Sabores (Don Molinico + MODE.)
+   ============================================================ */
+function renderSpotlight(modeKey, animate = true) {
+  const mode = SPOTLIGHT_MODES[modeKey];
+  if (!mode) return;
+  const dish = MENU_ITEMS.find((d) => d.id === mode.dishId);
+  if (!dish) return;
+
+  state.spotlightMode = modeKey;
+  document.documentElement.style.setProperty("--mode-accent", mode.accent);
+
+  document.querySelectorAll(".mode-btn").forEach((btn) => {
+    const active = btn.dataset.mode === modeKey;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", String(active));
+  });
+
+  const visual = document.getElementById("spotlightVisual");
+  const info = document.getElementById("spotlightInfo");
+  const bgWord = document.getElementById("spotlightBgWord");
+
+  const applyContent = () => {
+    bgWord.textContent = mode.bgWord;
+    document.getElementById("spotlightImg").src = dish.image;
+    document.getElementById("spotlightImg").alt = dish.name;
+    document.getElementById("hsTag1").innerHTML = `<span class="hs-dot"></span><span>${mode.tags[0]}</span>`;
+    document.getElementById("hsTag2").innerHTML = `<span class="hs-dot"></span><span>${mode.tags[1]}</span>`;
+    document.getElementById("hsTag3").innerHTML = `<span class="hs-dot"></span><span>${mode.tags[2]}</span>`;
+    document.getElementById("spotlightCat").innerHTML = `${solarIcon(mode.icon)}<em>${mode.label}</em>`;
+    document.getElementById("spotlightTitle").textContent = dish.name.replace(/\s*\(.*\)/, "");
+    document.getElementById("spotlightDesc").textContent = dish.description;
+    document.getElementById("spotlightServing").textContent = dish.serving;
+    document.getElementById("spotlightPrep").textContent = dish.prepTime;
+    document.getElementById("spotlightPrice").textContent = formatMT(dish.price);
+    visual.classList.remove("switching");
+    info.classList.remove("switching");
+  };
+
+  if (animate) {
+    visual.classList.add("switching");
+    info.classList.add("switching");
+    setTimeout(applyContent, 240);
+  } else {
+    applyContent();
+  }
+}
+
+/* ============================================================
+   Catálogo & Filtros
    ============================================================ */
 function renderZones() {
   const tbody = document.getElementById("zonesTableBody");
@@ -374,153 +506,103 @@ function renderZones() {
   if (tbody) {
     tbody.innerHTML = CONFIG.deliveryZones
       .map(
-        (z) => `
-        <tr>
-          <td>${z.name}</td>
-          <td>${z.eta}</td>
-          <td class="num">${z.fee > 0 ? formatMT(z.fee) : "A confirmar"}</td>
-        </tr>`
+        (z) => `<tr><td>${z.name}</td><td>${z.eta}</td><td class="num">${
+          z.fee > 0 ? formatMT(z.fee) : "A confirmar"
+        }</td></tr>`
       )
       .join("");
   }
-
   if (select) {
     select.innerHTML = CONFIG.deliveryZones
-      .map(
-        (z) =>
-          `<option value="${z.id}">${z.name} ${
-            z.fee > 0 ? `(+${formatMT(z.fee)})` : "(a confirmar)"
-          }</option>`
-      )
+      .map((z) => `<option value="${z.id}">${z.name} ${z.fee > 0 ? `(+${formatMT(z.fee)})` : "(a confirmar)"}</option>`)
       .join("");
   }
 }
 
 function wireStaticLinks() {
-  const displayPhoneEl = document.getElementById("displayPhone");
-  if (displayPhoneEl) displayPhoneEl.textContent = CONFIG.displayPhone;
+  document.getElementById("displayPhone").textContent = CONFIG.displayPhone;
+  document.getElementById("currentYear").textContent = String(new Date().getFullYear());
 
-  const yearEl = document.getElementById("currentYear");
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  const generalUrl = buildWhatsappUrl(
+    `Olá *${CONFIG.brandName}*! Gostaria de consultar o cardápio e fazer um pedido.`
+  );
+  const cateringUrl = buildWhatsappUrl(
+    `Olá *${CONFIG.brandName}*! Gostaria de pedir um orçamento para evento / almoço de empresa.`
+  );
 
-  const generalMsg = `Olá *${CONFIG.brandName}*! Gostaria de consultar o cardápio do dia e fazer um pedido.`;
-  const generalUrl = buildWhatsappUrl(generalMsg);
-  document.querySelectorAll(".js-general-whatsapp").forEach((el) => {
-    el.href = generalUrl;
-  });
-
-  const cateringMsg = `Olá *${CONFIG.brandName}*! Gostaria de pedir um orçamento para encomenda de evento / almoço de empresa em Maputo.`;
-  const cateringUrl = buildWhatsappUrl(cateringMsg);
-  document.querySelectorAll(".js-catering-whatsapp").forEach((el) => {
-    el.href = cateringUrl;
-  });
+  document.querySelectorAll(".js-general-whatsapp").forEach((a) => (a.href = generalUrl));
+  document.querySelectorAll(".js-catering-whatsapp").forEach((a) => (a.href = cateringUrl));
 }
 
-/* ============================================================
-   Catálogo: categorias, filtros e grelha de pratos
-   ============================================================ */
 function renderCategoryTabs() {
   const container = document.getElementById("categoryTabs");
-  if (!container) return;
-
   container.innerHTML = CATEGORIES.map((cat) => {
     const count =
-      cat.id === "all"
-        ? MENU_ITEMS.length
-        : MENU_ITEMS.filter((item) => item.category === cat.id).length;
-    const isActive = state.activeCategory === cat.id;
+      cat.id === "all" ? MENU_ITEMS.length : MENU_ITEMS.filter((i) => i.category === cat.id).length;
+    const active = state.activeCategory === cat.id;
     return `
-      <button
-        type="button"
-        role="tab"
-        aria-selected="${isActive}"
-        class="cat-tab${isActive ? " active" : ""}"
-        data-category="${cat.id}"
-      >
+      <button type="button" role="tab" aria-selected="${active}" class="cat-tab${active ? " active" : ""}" data-category="${cat.id}">
         ${cat.label} <span class="cat-count">${count}</span>
       </button>
     `;
   }).join("");
 }
 
-function getFilteredDishes() {
-  const query = normalizeText(state.searchQuery.trim());
-  return MENU_ITEMS.filter((dish) => {
-    if (state.activeCategory !== "all" && dish.category !== state.activeCategory) {
-      return false;
-    }
-    if (state.activeTag !== "all" && !dish.tags.includes(state.activeTag)) {
-      return false;
-    }
-    if (query) {
-      const hay = normalizeText(`${dish.name} ${dish.description} ${getCategoryLabel(dish.category)}`);
-      return hay.includes(query);
-    }
-    return true;
-  });
-}
-
 function renderMenuGrid() {
   const grid = document.getElementById("menuGrid");
   const empty = document.getElementById("menuEmpty");
-  if (!grid || !empty) return;
+  const q = normalizeText(state.searchQuery.trim());
 
-  const dishes = getFilteredDishes();
-  if (dishes.length === 0) {
+  const filtered = MENU_ITEMS.filter((d) => {
+    if (state.activeCategory !== "all" && d.category !== state.activeCategory) return false;
+    if (state.activeTag !== "all" && !d.tags.includes(state.activeTag)) return false;
+    if (q) {
+      const hay = normalizeText(`${d.name} ${d.description} ${getCategoryLabel(d.category)}`);
+      return hay.includes(q);
+    }
+    return true;
+  });
+
+  if (filtered.length === 0) {
     grid.innerHTML = "";
     empty.hidden = false;
     return;
   }
 
   empty.hidden = true;
-  grid.innerHTML = dishes
-    .map((dish) => {
-      const badgesHtml = dish.tags
+  grid.innerHTML = filtered
+    .map((dish, idx) => {
+      const badges = dish.tags
         .slice(0, 2)
         .map(getBadgeInfo)
         .filter(Boolean)
-        .map((b) => `<span class="badge ${b.className}">${b.label}</span>`)
+        .map((b) => `<span class="badge ${b.cls}">${solarIcon(b.icon)}${b.label}</span>`)
         .join("");
 
       return `
-        <article class="dish-card" data-dish-id="${dish.id}">
+        <article class="dish-card" style="animation-delay:${Math.min(idx * 55, 330)}ms">
           <div class="dish-media js-open-dish" data-dish-id="${dish.id}" role="button" tabindex="0" aria-label="Personalizar ${dish.name}">
             <img src="${dish.image}" alt="${dish.name}" />
-            <div class="dish-badges">${badgesHtml}</div>
+            <div class="dish-badges">${badges}</div>
           </div>
-
           <div class="dish-body">
-            <div class="dish-category-row">
+            <div class="dish-meta">
               <span>${getCategoryLabel(dish.category)}</span>
               <span>${dish.prepTime}</span>
             </div>
             <h3 class="dish-title js-open-dish" data-dish-id="${dish.id}">${dish.name}</h3>
             <p class="dish-desc">${dish.description}</p>
-
-            <div class="dish-footer">
-              <div class="dish-price-wrap">
-                <strong class="dish-price">${formatMT(dish.price)}</strong>
-                <span class="dish-serving">${dish.serving}</span>
+            <div class="dish-foot">
+              <div class="dish-price">
+                <strong>${formatMT(dish.price)}</strong>
+                <span>${dish.serving}</span>
               </div>
-
-              <div class="dish-actions">
-                <button
-                  type="button"
-                  class="btn-add js-open-dish"
-                  data-dish-id="${dish.id}"
-                >
-                  + Pedir
+              <div class="dish-btns">
+                <button type="button" class="btn-card-add js-open-dish" data-dish-id="${dish.id}">
+                  ${solarIcon("add-circle-bold")} Pedir
                 </button>
-                <button
-                  type="button"
-                  class="btn-icon-wa js-quick-wa"
-                  data-dish-id="${dish.id}"
-                  aria-label="Pedir ${dish.name} directamente no WhatsApp"
-                  title="Pedir já no WhatsApp"
-                >
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.87-9.89 9.87Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
-                  </svg>
+                <button type="button" class="icon-wa-round js-quick-wa" data-dish-id="${dish.id}" aria-label="Pedir ${dish.name} no WhatsApp" title="WhatsApp directo">
+                  ${solarIcon("chat-round-call-bold")}
                 </button>
               </div>
             </div>
@@ -532,12 +614,11 @@ function renderMenuGrid() {
 }
 
 /* ============================================================
-   Modal de personalização de prato
+   Drawer de Personalização
    ============================================================ */
 function openDishModal(dishId) {
   const dish = MENU_ITEMS.find((d) => d.id === dishId);
   if (!dish) return;
-
   state.currentModalDish = dish;
   state.modalQty = 1;
 
@@ -545,82 +626,80 @@ function openDishModal(dishId) {
   document.getElementById("modalDishImage").alt = dish.name;
   document.getElementById("modalDishTitle").textContent = dish.name;
   document.getElementById("modalBasePrice").textContent = formatMT(dish.price);
-  document.getElementById("modalMetaLine").textContent = `${getCategoryLabel(dish.category)} · ${dish.serving} · ${dish.prepTime}`;
+  document.getElementById("modalMetaLine").textContent = `${getCategoryLabel(dish.category)} · ${dish.prepTime}`;
   document.getElementById("modalDishDescription").textContent = dish.description;
+  document.getElementById("modalSpecCat").textContent = getCategoryLabel(dish.category);
+  document.getElementById("modalSpecServing").textContent = dish.serving;
+  document.getElementById("modalSpecPrep").textContent = dish.prepTime;
   document.getElementById("dishNotesInput").value = "";
   document.getElementById("modalQtyValue").textContent = "1";
 
-  const badgesWrap = document.getElementById("modalDishBadges");
-  badgesWrap.innerHTML = dish.tags
+  document.getElementById("modalDishBadges").innerHTML = dish.tags
     .map(getBadgeInfo)
     .filter(Boolean)
-    .map((b) => `<span class="badge ${b.className}">${b.label}</span>`)
+    .map((b) => `<span class="badge ${b.cls}">${solarIcon(b.icon)}${b.label}</span>`)
     .join("");
 
-  // Acompanhamentos
-  const sidesFieldset = document.getElementById("sidesFieldset");
+  const sidesFs = document.getElementById("sidesFieldset");
   const sidesList = document.getElementById("sidesList");
-  if (dish.sides && dish.sides.length > 0) {
-    sidesFieldset.hidden = false;
+  if (dish.sides?.length) {
+    sidesFs.hidden = false;
     sidesList.innerHTML = dish.sides
       .map(
-        (side, idx) => `
-        <label class="option-item">
-          <span class="option-item-left">
-            <input type="radio" name="dishSide" value="${side}" ${idx === 0 ? "checked" : ""} />
-            <span>${side}</span>
+        (s, i) => `
+        <label class="opt-card">
+          <span class="opt-card-left">
+            <input type="radio" name="dishSide" value="${s}" ${i === 0 ? "checked" : ""} />
+            <span>${s}</span>
           </span>
-          <span class="option-price">Incluído</span>
+          <span class="opt-price">Incluído</span>
         </label>`
       )
       .join("");
   } else {
-    sidesFieldset.hidden = true;
+    sidesFs.hidden = true;
     sidesList.innerHTML = "";
   }
 
-  // Picante
-  const spiceFieldset = document.getElementById("spiceFieldset");
+  const spiceFs = document.getElementById("spiceFieldset");
   const spiceList = document.getElementById("spiceList");
   if (dish.hasSpice) {
-    spiceFieldset.hidden = false;
-    const defaultSpice = dish.tags.includes("spicy") ? "medio" : "suave";
+    spiceFs.hidden = false;
+    const def = dish.tags.includes("spicy") ? "medio" : "suave";
     spiceList.innerHTML = SPICE_LEVELS.map(
       (s) => `
-      <label class="spice-choice">
-        <input type="radio" name="dishSpice" value="${s.label}" ${s.id === defaultSpice ? "checked" : ""} />
+      <label class="spice-pill">
+        <input type="radio" name="dishSpice" value="${s.label}" ${s.id === def ? "checked" : ""} />
         <span>${s.label}</span>
       </label>`
     ).join("");
   } else {
-    spiceFieldset.hidden = true;
+    spiceFs.hidden = true;
     spiceList.innerHTML = "";
   }
 
-  // Adicionais
-  const extrasFieldset = document.getElementById("extrasFieldset");
+  const extrasFs = document.getElementById("extrasFieldset");
   const extrasList = document.getElementById("extrasList");
-  if (dish.extras && dish.extras.length > 0) {
-    extrasFieldset.hidden = false;
+  if (dish.extras?.length) {
+    extrasFs.hidden = false;
     extrasList.innerHTML = dish.extras
       .map(
         (ex) => `
-        <label class="option-item">
-          <span class="option-item-left">
+        <label class="opt-card">
+          <span class="opt-card-left">
             <input type="checkbox" name="dishExtra" value="${ex.id}" data-label="${ex.label}" data-price="${ex.price}" />
             <span>${ex.label}</span>
           </span>
-          <span class="option-price">+${formatMT(ex.price)}</span>
+          <span class="opt-price">+${formatMT(ex.price)}</span>
         </label>`
       )
       .join("");
   } else {
-    extrasFieldset.hidden = true;
+    extrasFs.hidden = true;
     extrasList.innerHTML = "";
   }
 
   updateModalTotal();
-
   document.getElementById("dishModalBackdrop").hidden = false;
   document.body.classList.add("no-scroll");
 }
@@ -636,19 +715,14 @@ function closeDishModal() {
 function getModalSelection() {
   const dish = state.currentModalDish;
   if (!dish) return null;
-
-  const sideInput = document.querySelector('input[name="dishSide"]:checked');
-  const spiceInput = document.querySelector('input[name="dishSpice"]:checked');
-  const extraInputs = Array.from(document.querySelectorAll('input[name="dishExtra"]:checked'));
-  const extras = extraInputs.map((el) => ({
+  const side = document.querySelector('input[name="dishSide"]:checked');
+  const spice = document.querySelector('input[name="dishSpice"]:checked');
+  const extras = Array.from(document.querySelectorAll('input[name="dishExtra"]:checked')).map((el) => ({
     id: el.value,
     label: el.dataset.label,
     price: Number(el.dataset.price) || 0
   }));
-  const extrasTotal = extras.reduce((sum, e) => sum + e.price, 0);
-  const unitPrice = dish.price + extrasTotal;
-  const notes = document.getElementById("dishNotesInput").value.trim();
-
+  const unitPrice = dish.price + extras.reduce((s, e) => s + e.price, 0);
   return {
     id: dish.id,
     name: dish.name,
@@ -656,10 +730,10 @@ function getModalSelection() {
     basePrice: dish.price,
     unitPrice,
     qty: state.modalQty,
-    selectedSide: sideInput ? sideInput.value : "",
-    selectedSpice: spiceInput ? spiceInput.value : "",
+    selectedSide: side ? side.value : "",
+    selectedSpice: spice ? spice.value : "",
     extras,
-    notes
+    notes: document.getElementById("dishNotesInput").value.trim()
   };
 }
 
@@ -670,36 +744,37 @@ function updateModalTotal() {
 }
 
 /* ============================================================
-   Gestão do carrinho
+   Carrinho & WhatsApp
    ============================================================ */
-function makeCartKey(item) {
-  const extraIds = (item.extras || [])
-    .map((e) => e.id)
-    .sort()
-    .join(",");
-  return [item.id, item.selectedSide || "", item.selectedSpice || "", extraIds, item.notes || ""].join("|");
+function cartKey(item) {
+  const ex = (item.extras || []).map((e) => e.id).sort().join(",");
+  return [item.id, item.selectedSide || "", item.selectedSpice || "", ex, item.notes || ""].join("|");
 }
 
-function addItemToCart(item) {
-  const key = makeCartKey(item);
+function bounceCartPill() {
+  const pill = document.getElementById("openCartBtn");
+  if (!pill) return;
+  pill.classList.remove("bump");
+  void pill.offsetWidth;
+  pill.classList.add("bump");
+}
+
+function addToCart(item) {
+  const key = cartKey(item);
   const existing = state.cart.find((c) => c.key === key);
-  if (existing) {
-    existing.qty += item.qty;
-  } else {
-    state.cart.push({ ...item, key });
-  }
+  if (existing) existing.qty += item.qty;
+  else state.cart.push({ ...item, key });
   saveCart();
   renderCart();
-  showToast(`${item.qty}× ${item.name} adicionado ao pedido`);
+  bounceCartPill();
+  showToast(`${item.qty}× ${item.name} adicionado`);
 }
 
-function updateCartItemQty(key, delta) {
+function updateCartQty(key, delta) {
   const idx = state.cart.findIndex((c) => c.key === key);
   if (idx === -1) return;
   state.cart[idx].qty += delta;
-  if (state.cart[idx].qty <= 0) {
-    state.cart.splice(idx, 1);
-  }
+  if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
   saveCart();
   renderCart();
 }
@@ -710,64 +785,53 @@ function removeCartItem(key) {
   renderCart();
 }
 
-function clearCart() {
-  state.cart = [];
-  saveCart();
-  renderCart();
-}
-
 function renderCart() {
-  const { subtotal, totalQty, deliveryFee, grandTotal } = computeCartTotals();
+  const { subtotal, totalQty, deliveryFee, grandTotal, zone } = computeTotals();
 
   document.getElementById("headerCartCount").textContent = String(totalQty);
   document.getElementById("mobileCartCount").textContent = String(totalQty);
   document.getElementById("mobileCartTotal").textContent = formatMT(grandTotal);
-
-  const mobileBar = document.getElementById("mobileCartBar");
-  mobileBar.hidden = totalQty === 0;
+  document.getElementById("mobileCartBar").hidden = totalQty === 0;
   document.body.classList.toggle("has-mobile-cart", totalQty > 0);
 
-  const emptyState = document.getElementById("cartEmptyState");
-  const filledContent = document.getElementById("cartFilledContent");
+  const empty = document.getElementById("cartEmptyState");
+  const filled = document.getElementById("cartFilledContent");
   const footer = document.getElementById("cartDrawerFooter");
   const list = document.getElementById("cartItemsList");
 
   if (totalQty === 0) {
-    emptyState.hidden = false;
-    filledContent.hidden = true;
+    empty.hidden = false;
+    filled.hidden = true;
     footer.hidden = true;
     list.innerHTML = "";
     return;
   }
 
-  emptyState.hidden = true;
-  filledContent.hidden = false;
+  empty.hidden = true;
+  filled.hidden = false;
   footer.hidden = false;
 
   list.innerHTML = state.cart
     .map((item) => {
       const details = [];
       if (item.selectedSide) details.push(item.selectedSide);
-      if (item.selectedSpice) details.push(`Picante: ${item.selectedSpice}`);
-      if (item.extras && item.extras.length > 0) {
-        details.push(`Extras: ${item.extras.map((e) => e.label).join(", ")}`);
-      }
+      if (item.selectedSpice) details.push(`Piri-piri: ${item.selectedSpice}`);
+      if (item.extras?.length) details.push(`Extras: ${item.extras.map((e) => e.label).join(", ")}`);
       if (item.notes) details.push(`Obs.: ${item.notes}`);
-
       return `
-        <div class="cart-item" data-key="${item.key}">
+        <div class="cart-item">
           <img src="${item.image}" alt="${item.name}" />
           <div class="cart-item-info">
             <div class="cart-item-top">
               <strong>${item.name}</strong>
-              <button type="button" class="cart-item-remove js-remove-item" data-key="${item.key}" aria-label="Remover ${item.name}">×</button>
+              <button type="button" class="cart-rem js-remove-item" data-key="${item.key}" aria-label="Remover">${solarIcon("close-circle-bold")}</button>
             </div>
-            ${details.length ? `<p class="cart-item-options">${details.join(" · ")}</p>` : ""}
+            ${details.length ? `<p class="cart-item-opts">${details.join(" · ")}</p>` : ""}
             <div class="cart-item-bottom">
               <div class="mini-stepper">
-                <button type="button" class="js-qty-dec" data-key="${item.key}" aria-label="Diminuir quantidade">−</button>
+                <button type="button" class="js-qty-dec" data-key="${item.key}" aria-label="Diminuir">−</button>
                 <span>${item.qty}</span>
-                <button type="button" class="js-qty-inc" data-key="${item.key}" aria-label="Aumentar quantidade">+</button>
+                <button type="button" class="js-qty-inc" data-key="${item.key}" aria-label="Aumentar">+</button>
               </div>
               <strong class="cart-item-price">${formatMT(item.unitPrice * item.qty)}</strong>
             </div>
@@ -778,24 +842,18 @@ function renderCart() {
     .join("");
 
   document.getElementById("cartSubtotalValue").textContent = formatMT(subtotal);
-  const feeRow = document.getElementById("deliveryFeeRow");
-  feeRow.hidden = state.deliveryMode !== "entrega";
-  const zone = getSelectedZone();
-  document.getElementById("cartDeliveryFeeValue").textContent =
-    zone.fee > 0 ? formatMT(deliveryFee) : "A confirmar";
+  document.getElementById("deliveryFeeRow").hidden = state.deliveryMode !== "entrega";
+  document.getElementById("cartDeliveryFeeValue").textContent = zone.fee > 0 ? formatMT(deliveryFee) : "A confirmar";
   document.getElementById("cartGrandTotalValue").textContent =
     state.deliveryMode === "entrega" && zone.fee === 0
       ? `${formatMT(subtotal)} + taxa`
       : formatMT(grandTotal);
 
-  updateWhatsappPreview();
+  updatePreview();
 }
 
-/* ============================================================
-   Construção da mensagem WhatsApp
-   ============================================================ */
 function buildOrderMessage() {
-  const { subtotal, deliveryFee, grandTotal, zone } = computeCartTotals();
+  const { subtotal, deliveryFee, grandTotal, zone } = computeTotals();
   const name = document.getElementById("customerName").value.trim();
   const phone = document.getElementById("customerPhone").value.trim();
   const address = document.getElementById("deliveryAddress").value.trim();
@@ -804,114 +862,81 @@ function buildOrderMessage() {
   const changeFor = document.getElementById("cashChangeFor").value.trim();
   const generalNote = document.getElementById("orderGeneralNote").value.trim();
 
-  const lines = [];
-  lines.push(`*NOVO PEDIDO — ${CONFIG.brandName.toUpperCase()}*`);
-  lines.push("");
-  lines.push("*Itens:*");
-
+  const lines = [`*NOVO PEDIDO — ${CONFIG.brandName.toUpperCase()}*`, "", "*Itens:*"];
   state.cart.forEach((item, idx) => {
     lines.push(`${idx + 1}. *${item.qty}x ${item.name}* — ${formatMT(item.unitPrice * item.qty)}`);
     if (item.selectedSide) lines.push(`   • Acomp.: ${item.selectedSide}`);
     if (item.selectedSpice) lines.push(`   • Piri-piri: ${item.selectedSpice}`);
-    if (item.extras && item.extras.length > 0) {
-      lines.push(`   • Extras: ${item.extras.map((e) => e.label).join(", ")}`);
-    }
+    if (item.extras?.length) lines.push(`   • Extras: ${item.extras.map((e) => e.label).join(", ")}`);
     if (item.notes) lines.push(`   • Obs.: ${item.notes}`);
   });
 
-  lines.push("");
-  lines.push(`Subtotal: ${formatMT(subtotal)}`);
-
+  lines.push("", `Subtotal: ${formatMT(subtotal)}`);
   if (state.deliveryMode === "entrega") {
-    const feeText = zone.fee > 0 ? formatMT(deliveryFee) : "A confirmar";
-    lines.push(`Taxa de entrega (${zone.name}): ${feeText}`);
+    lines.push(`Taxa de entrega (${zone.name}): ${zone.fee > 0 ? formatMT(deliveryFee) : "A confirmar"}`);
     lines.push(`*Total estimado: ${zone.fee > 0 ? formatMT(grandTotal) : `${formatMT(subtotal)} + taxa`}*`);
   } else {
-    lines.push(`Modalidade: Levantamento ao balcão (sem taxa)`);
+    lines.push("Modalidade: Levantamento ao balcão (sem taxa)");
     lines.push(`*Total: ${formatMT(subtotal)}*`);
   }
 
-  lines.push("");
-  lines.push("*Dados do Cliente:*");
-  lines.push(`• Nome: ${name || "[Por indicar]"}`);
+  lines.push("", "*Dados do Cliente:*", `• Nome: ${name || "[Por indicar]"}`);
   if (phone) lines.push(`• Contacto: ${phone}`);
-
   if (state.deliveryMode === "entrega") {
-    lines.push(`• Entrega em: ${zone.name}`);
-    lines.push(`• Endereço/Ref.: ${address || "[Por indicar]"}`);
+    lines.push(`• Bairro: ${zone.name}`, `• Endereço/Ref.: ${address || "[Por indicar]"}`);
   } else {
-    lines.push(`• Levantamento: ${pickupTime}`);
-    lines.push(`• Balcão: ${CONFIG.address}`);
+    lines.push(`• Levantamento: ${pickupTime}`, `• Balcão: ${CONFIG.address}`);
   }
-
   lines.push(`• Pagamento: ${payment}${payment === "Dinheiro" && changeFor ? ` (troco para ${changeFor})` : ""}`);
   if (generalNote) lines.push(`• Nota geral: ${generalNote}`);
-
-  lines.push("");
-  lines.push("Obrigado! Aguardo confirmação do tempo de preparo.");
-
+  lines.push("", "Obrigado! Aguardo confirmação do tempo de preparo.");
   return lines.join("\n");
 }
 
-function updateWhatsappPreview() {
-  const preview = document.getElementById("waMessagePreview");
-  if (!preview || state.cart.length === 0) return;
-  preview.textContent = buildOrderMessage();
+function updatePreview() {
+  const pre = document.getElementById("waMessagePreview");
+  if (pre && state.cart.length > 0) pre.textContent = buildOrderMessage();
 }
 
-function sendSingleDishWhatsApp(dish, customSelection = null) {
+function sendSingleWa(dish, sel = null) {
   const lines = [`Olá *${CONFIG.brandName}*! Gostaria de encomendar:`];
-  if (customSelection) {
-    lines.push(`• *${customSelection.qty}x ${customSelection.name}* — ${formatMT(customSelection.unitPrice * customSelection.qty)}`);
-    if (customSelection.selectedSide) lines.push(`  Acompanhamento: ${customSelection.selectedSide}`);
-    if (customSelection.selectedSpice) lines.push(`  Piri-piri: ${customSelection.selectedSpice}`);
-    if (customSelection.extras && customSelection.extras.length > 0) {
-      lines.push(`  Extras: ${customSelection.extras.map((e) => e.label).join(", ")}`);
-    }
-    if (customSelection.notes) lines.push(`  Obs.: ${customSelection.notes}`);
+  if (sel) {
+    lines.push(`• *${sel.qty}x ${sel.name}* — ${formatMT(sel.unitPrice * sel.qty)}`);
+    if (sel.selectedSide) lines.push(`  Acompanhamento: ${sel.selectedSide}`);
+    if (sel.selectedSpice) lines.push(`  Piri-piri: ${sel.selectedSpice}`);
+    if (sel.extras?.length) lines.push(`  Extras: ${sel.extras.map((e) => e.label).join(", ")}`);
+    if (sel.notes) lines.push(`  Obs.: ${sel.notes}`);
   } else {
     lines.push(`• *1x ${dish.name}* — ${formatMT(dish.price)}`);
   }
-  lines.push("");
-  lines.push("Podem confirmar disponibilidade e tempo de entrega/levantamento? Obrigado!");
-
-  const url = buildWhatsappUrl(lines.join("\n"));
-  window.open(url, "_blank", "noopener,noreferrer");
-  showToast("A abrir WhatsApp com o seu pedido…", "wa");
+  lines.push("", "Podem confirmar disponibilidade e tempo de preparo? Obrigado!");
+  window.open(buildWhatsappUrl(lines.join("\n")), "_blank", "noopener,noreferrer");
+  showToast("A abrir WhatsApp…", "wa");
 }
 
-function submitCartToWhatsApp() {
-  const errorEl = document.getElementById("checkoutError");
-  const nameInput = document.getElementById("customerName");
-  const addressInput = document.getElementById("deliveryAddress");
-
+function submitCartWa() {
+  const err = document.getElementById("checkoutError");
+  const name = document.getElementById("customerName");
+  const addr = document.getElementById("deliveryAddress");
   if (state.cart.length === 0) return;
 
-  if (!nameInput.value.trim()) {
-    errorEl.textContent = "Por favor, indique o seu nome para identificarmos o pedido.";
-    errorEl.hidden = false;
-    nameInput.focus();
+  if (!name.value.trim()) {
+    err.textContent = "Por favor, indique o seu nome.";
+    err.hidden = false;
+    name.focus();
     return;
   }
-
-  if (state.deliveryMode === "entrega" && !addressInput.value.trim()) {
-    errorEl.textContent = "Indique a rua ou ponto de referência para a entrega.";
-    errorEl.hidden = false;
-    addressInput.focus();
+  if (state.deliveryMode === "entrega" && !addr.value.trim()) {
+    err.textContent = "Indique o endereço ou ponto de referência.";
+    err.hidden = false;
+    addr.focus();
     return;
   }
-
-  errorEl.hidden = true;
-  const message = buildOrderMessage();
-  updateWhatsappPreview();
-  const url = buildWhatsappUrl(message);
-  window.open(url, "_blank", "noopener,noreferrer");
+  err.hidden = true;
+  window.open(buildWhatsappUrl(buildOrderMessage()), "_blank", "noopener,noreferrer");
   showToast("Pedido pronto no WhatsApp!", "wa");
 }
 
-/* ============================================================
-   Abertura e fecho da gaveta do carrinho
-   ============================================================ */
 function openCartDrawer() {
   renderCart();
   document.getElementById("cartDrawerBackdrop").hidden = false;
@@ -926,37 +951,68 @@ function closeCartDrawer() {
 }
 
 /* ============================================================
-   Eventos & Inicialização
+   Eventos
    ============================================================ */
 function bindEvents() {
-  // Header scroll sombra e botão flutuante WhatsApp
+  // Scroll progress, header crest collapse & floating WhatsApp
   const header = document.getElementById("siteHeader");
-  const floatingWaBtn = document.getElementById("floatingWaBtn");
-  const syncScrollUI = () => {
-    header.classList.toggle("scrolled", window.scrollY > 18);
-    if (floatingWaBtn) {
-      floatingWaBtn.classList.toggle("visible", window.scrollY > 420);
+  const fab = document.getElementById("floatingWaBtn");
+  const prog = document.getElementById("scrollProgress");
+  const onScroll = () => {
+    const y = window.scrollY;
+    header.classList.toggle("scrolled", y > 90);
+    if (fab) fab.classList.toggle("visible", y > 420);
+    if (prog) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      prog.style.width = `${max > 0 ? Math.min(100, (y / max) * 100) : 0}%`;
     }
   };
-  window.addEventListener("scroll", syncScrollUI, { passive: true });
-  syncScrollUI();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
-  // Menu mobile
-  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-  const mobileNav = document.getElementById("mobileNav");
-  mobileMenuBtn.addEventListener("click", () => {
-    const isHidden = mobileNav.hidden;
-    mobileNav.hidden = !isHidden;
-    mobileMenuBtn.setAttribute("aria-expanded", String(isHidden));
+  // Mobile menu
+  const mobileDrawer = document.getElementById("mobileDrawer");
+  document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+    mobileDrawer.hidden = false;
+    document.body.classList.add("no-scroll");
   });
-  mobileNav.addEventListener("click", (e) => {
-    if (e.target.tagName === "A") {
-      mobileNav.hidden = true;
-      mobileMenuBtn.setAttribute("aria-expanded", "false");
-    }
+  const closeMobile = () => {
+    mobileDrawer.hidden = true;
+    document.body.classList.remove("no-scroll");
+  };
+  document.getElementById("closeMobileMenuBtn").addEventListener("click", closeMobile);
+  mobileDrawer.addEventListener("click", (e) => {
+    if (e.target === mobileDrawer || e.target.closest(".mobile-nav-links a")) closeMobile();
   });
 
-  // Categorias
+  // Spotlight Mode Switcher
+  document.getElementById("modeSwitcher").addEventListener("click", (e) => {
+    const btn = e.target.closest(".mode-btn");
+    if (!btn || btn.dataset.mode === state.spotlightMode) return;
+    renderSpotlight(btn.dataset.mode, true);
+  });
+  document.getElementById("spotlightAddBtn").addEventListener("click", () => {
+    openDishModal(SPOTLIGHT_MODES[state.spotlightMode].dishId);
+  });
+  document.getElementById("spotlightWaBtn").addEventListener("click", () => {
+    const dish = MENU_ITEMS.find((d) => d.id === SPOTLIGHT_MODES[state.spotlightMode].dishId);
+    if (dish) sendSingleWa(dish);
+  });
+
+  // Story Carousel (Càphê 50/50 split)
+  document.querySelector(".story-controls").addEventListener("click", (e) => {
+    const tab = e.target.closest(".story-tab");
+    if (!tab) return;
+    const idx = tab.dataset.slide;
+    document.querySelectorAll(".story-tab").forEach((t) => {
+      const a = t === tab;
+      t.classList.toggle("active", a);
+      t.setAttribute("aria-selected", String(a));
+    });
+    document.querySelectorAll(".story-slide").forEach((s) => s.classList.toggle("active", s.dataset.slide === idx));
+  });
+
+  // Catalog filters
   document.getElementById("categoryTabs").addEventListener("click", (e) => {
     const btn = e.target.closest(".cat-tab");
     if (!btn) return;
@@ -964,60 +1020,52 @@ function bindEvents() {
     renderCategoryTabs();
     renderMenuGrid();
   });
-
-  // Filtros por tag
   document.getElementById("tagFilters").addEventListener("click", (e) => {
-    const chip = e.target.closest(".filter-chip");
+    const chip = e.target.closest(".swatch-chip");
     if (!chip) return;
     state.activeTag = chip.dataset.tag;
-    document.querySelectorAll(".filter-chip").forEach((c) => c.classList.toggle("active", c === chip));
+    document.querySelectorAll(".swatch-chip").forEach((c) => c.classList.toggle("active", c === chip));
     renderMenuGrid();
   });
-
-  // Pesquisa
   document.getElementById("menuSearch").addEventListener("input", (e) => {
     state.searchQuery = e.target.value;
     renderMenuGrid();
   });
-
-  // Reset filtros
   document.getElementById("resetFiltersBtn").addEventListener("click", () => {
     state.activeCategory = "all";
     state.activeTag = "all";
     state.searchQuery = "";
     document.getElementById("menuSearch").value = "";
-    document.querySelectorAll(".filter-chip").forEach((c) => c.classList.toggle("active", c.dataset.tag === "all"));
+    document.querySelectorAll(".swatch-chip").forEach((c) => c.classList.toggle("active", c.dataset.tag === "all"));
     renderCategoryTabs();
     renderMenuGrid();
   });
 
-  // Interações nos cards do menu
-  const menuGrid = document.getElementById("menuGrid");
-  menuGrid.addEventListener("click", (e) => {
-    const quickWa = e.target.closest(".js-quick-wa");
-    if (quickWa) {
-      const dish = MENU_ITEMS.find((d) => d.id === quickWa.dataset.dishId);
-      if (dish) sendSingleDishWhatsApp(dish);
+  // Menu cards
+  const grid = document.getElementById("menuGrid");
+  grid.addEventListener("click", (e) => {
+    const wa = e.target.closest(".js-quick-wa");
+    if (wa) {
+      const dish = MENU_ITEMS.find((d) => d.id === wa.dataset.dishId);
+      if (dish) sendSingleWa(dish);
       return;
     }
-    const opener = e.target.closest(".js-open-dish");
-    if (opener) {
-      openDishModal(opener.dataset.dishId);
-    }
+    const open = e.target.closest(".js-open-dish");
+    if (open) openDishModal(open.dataset.dishId);
   });
-  menuGrid.addEventListener("keydown", (e) => {
+  grid.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
-      const opener = e.target.closest(".dish-media.js-open-dish");
-      if (opener) {
+      const open = e.target.closest(".dish-media.js-open-dish");
+      if (open) {
         e.preventDefault();
-        openDishModal(opener.dataset.dishId);
+        openDishModal(open.dataset.dishId);
       }
     }
   });
 
   // Combo familiar
   document.getElementById("addFamilyComboBtn").addEventListener("click", () => {
-    addItemToCart({
+    addToCart({
       id: FAMILY_COMBO.id,
       name: FAMILY_COMBO.name,
       image: FAMILY_COMBO.image,
@@ -1030,9 +1078,8 @@ function bindEvents() {
       notes: ""
     });
   });
-
   document.getElementById("directFamilyComboWaBtn").addEventListener("click", () => {
-    sendSingleDishWhatsApp(FAMILY_COMBO, {
+    sendSingleWa(FAMILY_COMBO, {
       qty: 1,
       name: FAMILY_COMBO.name,
       unitPrice: FAMILY_COMBO.price,
@@ -1043,7 +1090,7 @@ function bindEvents() {
     });
   });
 
-  // Modal prato
+  // Dish customization drawer
   document.getElementById("closeDishModalBtn").addEventListener("click", closeDishModal);
   document.getElementById("dishModalBackdrop").addEventListener("click", (e) => {
     if (e.target.id === "dishModalBackdrop") closeDishModal();
@@ -1066,17 +1113,17 @@ function bindEvents() {
   document.getElementById("modalAddToCartBtn").addEventListener("click", () => {
     const sel = getModalSelection();
     if (!sel) return;
-    addItemToCart(sel);
+    addToCart(sel);
     closeDishModal();
   });
   document.getElementById("modalDirectWaBtn").addEventListener("click", () => {
     const sel = getModalSelection();
-    if (!sel || !state.currentModalDish) return;
-    sendSingleDishWhatsApp(state.currentModalDish, sel);
+    if (sel && state.currentModalDish) sendSingleWa(state.currentModalDish, sel);
   });
 
-  // Gaveta carrinho
+  // Cart drawer
   document.getElementById("openCartBtn").addEventListener("click", openCartDrawer);
+  document.getElementById("openCartFromSteps").addEventListener("click", openCartDrawer);
   document.getElementById("mobileOpenCartBtn").addEventListener("click", openCartDrawer);
   document.getElementById("closeCartBtn").addEventListener("click", closeCartDrawer);
   document.getElementById("cartDrawerBackdrop").addEventListener("click", (e) => {
@@ -1087,77 +1134,77 @@ function bindEvents() {
     document.getElementById("cardapio").scrollIntoView({ behavior: "smooth" });
   });
   document.getElementById("clearCartBtn").addEventListener("click", () => {
-    clearCart();
+    state.cart = [];
+    saveCart();
+    renderCart();
     showToast("Pedido limpo");
   });
-
   document.getElementById("cartItemsList").addEventListener("click", (e) => {
     const inc = e.target.closest(".js-qty-inc");
-    if (inc) return updateCartItemQty(inc.dataset.key, 1);
+    if (inc) return updateCartQty(inc.dataset.key, 1);
     const dec = e.target.closest(".js-qty-dec");
-    if (dec) return updateCartItemQty(dec.dataset.key, -1);
+    if (dec) return updateCartQty(dec.dataset.key, -1);
     const rem = e.target.closest(".js-remove-item");
     if (rem) return removeCartItem(rem.dataset.key);
   });
 
-  // Toggle Entrega vs Levantamento
-  const modeDeliveryBtn = document.getElementById("modeDeliveryBtn");
-  const modePickupBtn = document.getElementById("modePickupBtn");
+  // Delivery / Pickup toggle
+  const dBtn = document.getElementById("modeDeliveryBtn");
+  const pBtn = document.getElementById("modePickupBtn");
   const setMode = (mode) => {
     state.deliveryMode = mode;
-    const isDelivery = mode === "entrega";
-    modeDeliveryBtn.classList.toggle("active", isDelivery);
-    modeDeliveryBtn.setAttribute("aria-checked", String(isDelivery));
-    modePickupBtn.classList.toggle("active", !isDelivery);
-    modePickupBtn.setAttribute("aria-checked", String(!isDelivery));
-    document.getElementById("deliveryFields").hidden = !isDelivery;
-    document.getElementById("pickupFields").hidden = isDelivery;
+    const isDel = mode === "entrega";
+    dBtn.classList.toggle("active", isDel);
+    dBtn.setAttribute("aria-checked", String(isDel));
+    pBtn.classList.toggle("active", !isDel);
+    pBtn.setAttribute("aria-checked", String(!isDel));
+    document.getElementById("deliveryFields").hidden = !isDel;
+    document.getElementById("pickupFields").hidden = isDel;
     document.getElementById("checkoutError").hidden = true;
     renderCart();
   };
-  modeDeliveryBtn.addEventListener("click", () => setMode("entrega"));
-  modePickupBtn.addEventListener("click", () => setMode("levantamento"));
+  dBtn.addEventListener("click", () => setMode("entrega"));
+  pBtn.addEventListener("click", () => setMode("levantamento"));
 
-  // Atualizar prévia e taxas quando o formulário muda
   document.getElementById("deliveryZone").addEventListener("change", renderCart);
   document.getElementById("paymentMethod").addEventListener("change", (e) => {
     document.getElementById("cashChangeField").hidden = e.target.value !== "Dinheiro";
-    updateWhatsappPreview();
+    updatePreview();
   });
   document.getElementById("checkoutForm").addEventListener("input", () => {
     document.getElementById("checkoutError").hidden = true;
-    updateWhatsappPreview();
+    updatePreview();
   });
+  document.getElementById("sendWhatsappOrderBtn").addEventListener("click", submitCartWa);
 
-  // Enviar no WhatsApp
-  document.getElementById("sendWhatsappOrderBtn").addEventListener("click", submitCartToWhatsApp);
-
-  // Copiar mensagem
   document.getElementById("copyMessageBtn").addEventListener("click", async () => {
-    const msg = buildOrderMessage();
     try {
-      await navigator.clipboard.writeText(msg);
+      await navigator.clipboard.writeText(buildOrderMessage());
       showToast("Mensagem copiada!", "wa");
     } catch {
       showToast("Seleccione e copie o texto acima");
     }
   });
 
-  // Escape fecha modal ou gaveta
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (!document.getElementById("dishModalBackdrop").hidden) closeDishModal();
       else if (!document.getElementById("cartDrawerBackdrop").hidden) closeCartDrawer();
+      else if (!mobileDrawer.hidden) closeMobile();
     }
   });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  hydrateSolarIcons(document);
   wireStaticLinks();
   renderZones();
   updateOpenStatus();
+  renderSpotlight("brasa", false);
   renderCategoryTabs();
   renderMenuGrid();
   renderCart();
   bindEvents();
+  initScrollRevealAndChapters();
+  initPreloader();
 });
