@@ -212,19 +212,15 @@
           <!-- Toggle escuro estilo hardware (MODE.) -->
           <div class="mode-switcher" id="modeSwitcher" role="tablist" aria-label="Modos de sabor">
             <button type="button" class="mode-btn active" role="tab" aria-selected="true" data-mode="brasa">
-              <span class="mode-dot" style="--dot:#d40424"></span>
               <span>Brasa</span>
             </button>
             <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="marisco">
-              <span class="mode-dot" style="--dot:#4f7cff"></span>
               <span>Marisco</span>
             </button>
             <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="matapa">
-              <span class="mode-dot" style="--dot:#1fa66c"></span>
               <span>Matapa</span>
             </button>
             <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="petiscos">
-              <span class="mode-dot" style="--dot:#fdba2d"></span>
               <span>Petiscos</span>
             </button>
           </div>
@@ -236,20 +232,6 @@
 
           <div class="spotlight-visual" id="spotlightVisual">
             <img id="spotlightImg" src="assets/frango-cafreal.jpg" alt="Frango à Cafreal" />
-
-            <!-- Hotspots flutuantes (inspirados na MODE.) -->
-            <div class="hotspot-pill hs-top-left" id="hsTag1">
-              <span class="hs-dot"></span>
-              <span>Carvão natural</span>
-            </div>
-            <div class="hotspot-pill hs-bottom-right" id="hsTag2">
-              <span class="hs-dot"></span>
-              <span>Piri-piri da casa</span>
-            </div>
-            <div class="hotspot-pill hs-top-right" id="hsTag3">
-              <span class="hs-dot"></span>
-              <span>20 min</span>
-            </div>
           </div>
 
           <div class="spotlight-info" id="spotlightInfo">
@@ -281,11 +263,11 @@
             <div class="spotlight-actions">
               <button type="button" class="btn btn-ink" id="spotlightAddBtn">
                 <span data-solar="add-circle-bold"></span>
-                Personalizar &amp; Pedir
+                <span>Personalizar<span class="hide-xs"> &amp; Pedir</span></span>
               </button>
               <button type="button" class="btn btn-emerald" id="spotlightWaBtn">
                 <span data-solar="chat-round-call-bold"></span>
-                WhatsApp Directo
+                <span>WhatsApp<span class="hide-xs"> Directo</span></span>
               </button>
             </div>
           </div>
@@ -322,23 +304,13 @@
           </div>
         </div>
 
-        <!-- Chips de destaque com ponto colorido (MODE.) -->
+        <!-- Filtros rápidos limpos sem pontos coloridos -->
         <div class="swatch-filters" id="tagFilters" aria-label="Filtros rápidos">
-          <button type="button" class="swatch-chip active" data-tag="all">
-            <span class="sw-dot" style="--sw:#fdba2d"></span> Todos
-          </button>
-          <button type="button" class="swatch-chip" data-tag="popular">
-            <span class="sw-dot" style="--sw:#d40424"></span> Mais pedidos
-          </button>
-          <button type="button" class="swatch-chip" data-tag="spicy">
-            <span class="sw-dot" style="--sw:#f45d22"></span> Com piri-piri
-          </button>
-          <button type="button" class="swatch-chip" data-tag="traditional">
-            <span class="sw-dot" style="--sw:#fdba2d"></span> Tradicionais
-          </button>
-          <button type="button" class="swatch-chip" data-tag="fresh">
-            <span class="sw-dot" style="--sw:#0e6e46"></span> Fresco do dia
-          </button>
+          <button type="button" class="swatch-chip active" data-tag="all">Todos</button>
+          <button type="button" class="swatch-chip" data-tag="popular">Mais pedidos</button>
+          <button type="button" class="swatch-chip" data-tag="spicy">Com piri-piri</button>
+          <button type="button" class="swatch-chip" data-tag="traditional">Tradicionais</button>
+          <button type="button" class="swatch-chip" data-tag="fresh">Fresco do dia</button>
         </div>
 
         <!-- Grelha de pratos -->

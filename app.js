@@ -474,9 +474,6 @@ function renderSpotlight(modeKey, animate = true) {
     bgWord.textContent = mode.bgWord;
     document.getElementById("spotlightImg").src = dish.image;
     document.getElementById("spotlightImg").alt = dish.name;
-    document.getElementById("hsTag1").innerHTML = `<span class="hs-dot"></span><span>${mode.tags[0]}</span>`;
-    document.getElementById("hsTag2").innerHTML = `<span class="hs-dot"></span><span>${mode.tags[1]}</span>`;
-    document.getElementById("hsTag3").innerHTML = `<span class="hs-dot"></span><span>${mode.tags[2]}</span>`;
     document.getElementById("spotlightCat").innerHTML = `${solarIcon(mode.icon)}<em>${mode.label}</em>`;
     document.getElementById("spotlightTitle").textContent = dish.name.replace(/\s*\(.*\)/, "");
     document.getElementById("spotlightDesc").textContent = dish.description;
