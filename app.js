@@ -1,14 +1,17 @@
 /* ============================================================
-   Sabor da Baía — Catálogo, escolha de modo e pedidos WhatsApp
-   Ícones Solar Bold (solar-icons.js)
+   Sabor da Baía v2 — Catálogo, Palco de Sabores & WhatsApp
+   Ícones genuínos Solar Bold (solar-icons.js)
    ============================================================ */
 
 const CONFIG = {
   brandName: "Sabor da Baía",
+  // Número principal de WhatsApp do takeaway
   whatsappNumber: "258834751328",
   displayPhone: "+258 83 475 1328",
   address: "Av. 24 de Julho, nº 1420 — Polana Cimento, Maputo",
   currency: "MT",
+  openHour: 11,
+  closeHour: 22,
   storageKey: "sabor_da_baia_cart_v2",
   deliveryZones: [
     { id: "polana", name: "Polana Cimento", fee: 100, eta: "20–30 min" },
@@ -24,25 +27,17 @@ const CONFIG = {
 
 const CATEGORIES = [
   { id: "all", label: "Todos" },
-  { id: "brasa", label: "Na brasa" },
-  { id: "marisco", label: "Marisco e peixe" },
+  { id: "brasa", label: "Na Brasa" },
+  { id: "marisco", label: "Marisco & Peixe" },
   { id: "classicos", label: "Clássicos" },
-  { id: "lanches", label: "Lanches e petiscos" },
-  { id: "bebidas", label: "Bebidas e doces" }
+  { id: "lanches", label: "Lanches & Petiscos" },
+  { id: "bebidas", label: "Bebidas & Doces" }
 ];
-
-const TAG_LABELS = {
-  all: "Todos",
-  popular: "Mais pedidos",
-  spicy: "Com piri-piri",
-  traditional: "Tradicionais",
-  fresh: "Fresco do dia"
-};
 
 const SPICE_LEVELS = [
   { id: "sem", label: "Sem picante" },
   { id: "suave", label: "Suave" },
-  { id: "medio", label: "Da casa" },
+  { id: "medio", label: "Da Casa" },
   { id: "forte", label: "Bem forte" }
 ];
 
@@ -57,7 +52,7 @@ const MENU_ITEMS = [
   {
     id: "frango-cafreal",
     category: "brasa",
-    name: "Frango à cafreal (½ frango)",
+    name: "Frango à Cafreal (½ Frango)",
     price: 480,
     serving: "1 pessoa",
     prepTime: "20 min",
@@ -72,14 +67,14 @@ const MENU_ITEMS = [
   {
     id: "galinha-zambeziana",
     category: "brasa",
-    name: "Galinha à zambeziana (½ frango)",
+    name: "Galinha à Zambeziana (½ Frango)",
     price: 550,
     serving: "1 pessoa",
     prepTime: "25 min",
     image: "assets/galinha-zambeziana.jpg",
     tags: ["traditional", "popular"],
     description:
-      "Receita clássica da Zambézia: frango assado na brasa envolvido em creme de leite de coco fresco, alho, limão e toque leve de picante.",
+      "Receita clássica da Zambézia: frango assado na brasa envolvido em creme rico de leite de coco fresco, alho, limão e toque leve de picante.",
     hasSpice: true,
     sides: ["Arroz branco", "Xima cremosa", "Batata frita caseira"],
     extras: COMMON_EXTRAS
@@ -87,7 +82,7 @@ const MENU_ITEMS = [
   {
     id: "caril-camarao",
     category: "marisco",
-    name: "Caril de camarão tigre",
+    name: "Caril de Camarão Tigre",
     price: 780,
     serving: "1 pessoa",
     prepTime: "25 min",
@@ -106,7 +101,7 @@ const MENU_ITEMS = [
   {
     id: "peixe-grelhado",
     category: "marisco",
-    name: "Peixe grelhado do dia (pargo)",
+    name: "Peixe Grelhado do Dia (Pargo)",
     price: 690,
     serving: "1 pessoa",
     prepTime: "30 min",
@@ -121,7 +116,7 @@ const MENU_ITEMS = [
   {
     id: "lulas-grelhadas",
     category: "marisco",
-    name: "Lulas grelhadas na brasa",
+    name: "Lulas Grelhadas na Brasa",
     price: 650,
     serving: "1 pessoa",
     prepTime: "22 min",
@@ -136,33 +131,33 @@ const MENU_ITEMS = [
   {
     id: "matapa-xima",
     category: "classicos",
-    name: "Matapa com camarão e xima",
+    name: "Matapa com Camarão & Xima",
     price: 490,
     serving: "1 pessoa",
     prepTime: "15 min",
     image: "assets/matapa-xima.jpg",
     tags: ["popular", "traditional"],
     description:
-      "Folhas de mandioca cozidas lentamente com amendoim torrado moído na hora, leite de coco natural e camarão tenro.",
+      "Folhas de mandioca cozidas lentamente com amendoim torrado moído na hora, leite de coco natural e camarão tenro. Sabor de casa.",
     hasSpice: true,
     sides: ["Xima cremosa", "Arroz branco", "Metade xima / metade arroz"],
     extras: [
       { id: "piri-extra", label: "Potinho de piri-piri da casa", price: 30 },
       { id: "xima-extra", label: "Dose extra de xima", price: 80 },
-      { id: "amendoim-extra", label: "Amendoim torrado extra", price: 25 }
+      { id: "amendoim-extra", label: "Topping de amendoim torrado", price: 25 }
     ]
   },
   {
     id: "prego-no-pao",
     category: "lanches",
-    name: "Prego especial no pão",
+    name: "Prego Especial no Pão",
     price: 350,
     serving: "1 pessoa",
     prepTime: "12 min",
     image: "assets/prego-no-pao.jpg",
     tags: ["popular"],
     description:
-      "Bife do lombo marinado em alho grelhado no ponto, queijo derretido, cebola caramelizada, alface, tomate e maionese de piri-piri.",
+      "Bife do lombo marinado em alho grelhado no ponto, queijo derretido, cebola caramelizada, alface, tomate e maionese de piri-piri em pão crocante.",
     hasSpice: true,
     sides: ["Com batata frita caseira", "Só o prego no pão"],
     extras: [
@@ -174,25 +169,25 @@ const MENU_ITEMS = [
   {
     id: "chamussas-badjias",
     category: "lanches",
-    name: "Tabuleiro de chamussas e badjias",
+    name: "Tabuleiro de Chamussas & Badjias",
     price: 320,
     serving: "10 unidades",
     prepTime: "12 min",
     image: "assets/chamussas-petiscos.jpg",
     tags: ["spicy", "traditional"],
     description:
-      "5 chamussas douradas bem recheadas e 5 badjias de feijão-nhemba, servidas com molho piri-piri da casa e limão.",
+      "5 chamussas douradas bem recheadas e 5 badjias fofas de feijão-nhemba, servidas com molho piri-piri da casa e limão.",
     hasSpice: true,
     sides: ["Mistas (carne + legumes)", "Só carne de vaca", "Só frango", "Vegetariano (legumes)"],
     extras: [
       { id: "piri-extra", label: "Potinho extra de piri-piri", price: 30 },
-      { id: "chamussas-3", label: "3 chamussas adicionais", price: 110 }
+      { id: "chamussas-3", label: "+3 chamussas adicionais", price: 110 }
     ]
   },
   {
     id: "sumos-naturais",
     category: "bebidas",
-    name: "Sumo natural fresco (350 ml)",
+    name: "Sumo Natural Fresco (350 ml)",
     price: 180,
     serving: "1 garrafa",
     prepTime: "5 min",
@@ -201,20 +196,20 @@ const MENU_ITEMS = [
     description:
       "Espremido diariamente sem conservantes. Escolha entre sumo de caju, manga doce da época ou maracujá com hortelã.",
     hasSpice: false,
-    sides: ["Sumo de caju", "Sumo de manga", "Sumo de maracujá"],
-    extras: [{ id: "garrafa-extra", label: "Garrafa familiar de 1 litro", price: 250 }]
+    sides: ["Sumo de Caju", "Sumo de Manga", "Sumo de Maracujá"],
+    extras: [{ id: "garrafa-extra", label: "Garrafa familiar de 1 Litro", price: 250 }]
   },
   {
     id: "bolo-polana",
     category: "bebidas",
-    name: "Fatia de bolo Polana",
+    name: "Fatia de Bolo Polana",
     price: 240,
     serving: "1 fatia",
     prepTime: "Pronto",
     image: "assets/bolo-polana.jpg",
     tags: ["traditional"],
     description:
-      "Bolo húmido de castanha de caju torrada, batata fina e raspa perfumada de citrinos.",
+      "Clássico da doçaria de Maputo: bolo húmido de castanha de caju torrada, batata fina e raspa perfumada de citrinos.",
     hasSpice: false,
     sides: [],
     extras: [{ id: "castanha-extra", label: "Castanha de caju torrada extra", price: 80 }]
@@ -222,19 +217,47 @@ const MENU_ITEMS = [
 ];
 
 const SPOTLIGHT_MODES = {
-  brasa: { dishId: "frango-cafreal" },
-  marisco: { dishId: "caril-camarao" },
-  matapa: { dishId: "matapa-xima" },
-  petiscos: { dishId: "chamussas-badjias" }
+  brasa: {
+    dishId: "frango-cafreal",
+    bgWord: "CAFREAL",
+    accent: "#d40424",
+    icon: "fire-bold",
+    label: "Na Brasa",
+    tags: ["Carvão natural", "Piri-piri da casa", "20 min"]
+  },
+  marisco: {
+    dishId: "caril-camarao",
+    bgWord: "CAMARÃO",
+    accent: "#1b49d4",
+    icon: "sparkles-bold",
+    label: "Marisco Fresco",
+    tags: ["Leite de coco", "Mercado do Peixe", "25 min"]
+  },
+  matapa: {
+    dishId: "matapa-xima",
+    bgWord: "MATAPA",
+    accent: "#0e6e46",
+    icon: "leaf-bold",
+    label: "Tradição da Terra",
+    tags: ["Amendoim moído", "Xima cremosa", "15 min"]
+  },
+  petiscos: {
+    dishId: "chamussas-badjias",
+    bgWord: "PETISCOS",
+    accent: "#1c130e",
+    icon: "bolt-bold",
+    label: "Para Partilhar",
+    tags: ["10 unidades", "Bem crocantes", "12 min"]
+  }
 };
 
 const FAMILY_COMBO = {
   id: "caixa-familiar-baia",
-  name: "Caixa familiar da Baía (4 pessoas)",
+  name: "Caixa Familiar da Baía (4 pessoas)",
   price: 1650,
   image: "assets/hero-feast.jpg",
-  selectedSide: "1 frango à cafreal + matapa + 2 arroz + batata + 6 chamussas",
-  selectedSpice: "Da casa",
+  selectedSide: "1 Frango à Cafreal + Matapa + 2 Arroz + Batata + 6 Chamussas",
+  selectedSpice: "Da Casa",
   extras: [],
   notes: ""
 };
@@ -277,6 +300,16 @@ function getCategoryLabel(catId) {
   return CATEGORIES.find((c) => c.id === catId)?.label || catId;
 }
 
+function getBadgeInfo(tag) {
+  const map = {
+    popular: { label: "Top", icon: "star-bold", cls: "badge-popular" },
+    spicy: { label: "Picante", icon: "fire-bold", cls: "badge-spicy" },
+    traditional: { label: "Clássico", icon: "crown-star-bold", cls: "badge-traditional" },
+    fresh: { label: "Fresco", icon: "leaf-bold", cls: "badge-fresh" }
+  };
+  return map[tag] || null;
+}
+
 function loadCart() {
   try {
     const parsed = JSON.parse(localStorage.getItem(CONFIG.storageKey) || "[]");
@@ -315,16 +348,33 @@ function showToast(msg, type = "default") {
   region.appendChild(el);
   setTimeout(() => {
     el.style.opacity = "0";
-    el.style.transform = "translateY(6px)";
-    el.style.transition = "opacity 200ms cubic-bezier(0.22,1,0.36,1), transform 200ms cubic-bezier(0.22,1,0.36,1)";
-    setTimeout(() => el.remove(), 220);
+    el.style.transform = "translateY(8px)";
+    el.style.transition = "all 0.25s ease";
+    setTimeout(() => el.remove(), 260);
   }, 2400);
 }
 
 /* ============================================================
-   Scroll reveal (subtle single curve, no loops)
+   Preloader & Scroll Animations
    ============================================================ */
-function initScrollReveal() {
+function initPreloader() {
+  const preloader = document.getElementById("preloader");
+  const bar = document.getElementById("preloaderProgress");
+  if (!preloader) {
+    document.body.classList.add("loaded");
+    return;
+  }
+  requestAnimationFrame(() => {
+    if (bar) bar.style.width = "100%";
+  });
+  setTimeout(() => {
+    preloader.classList.add("done");
+    document.body.classList.add("loaded");
+  }, 550);
+  setTimeout(() => preloader.remove(), 1400);
+}
+
+function initScrollRevealAndChapters() {
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(
@@ -336,16 +386,72 @@ function initScrollReveal() {
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -32px 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
     );
     reveals.forEach((el) => io.observe(el));
+
+    // Chapter rail active state
+    const dots = document.querySelectorAll(".chapter-dot");
+    const sections = Array.from(dots)
+      .map((d) => document.getElementById(d.dataset.section))
+      .filter(Boolean);
+
+    const chapterObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            dots.forEach((d) => d.classList.toggle("active", d.dataset.section === id));
+          }
+        });
+      },
+      { rootMargin: "-40% 0px -45% 0px" }
+    );
+    sections.forEach((sec) => chapterObs.observe(sec));
   } else {
     reveals.forEach((el) => el.classList.add("in-view"));
   }
 }
 
 /* ============================================================
-   01 — Spotlight (unified card)
+   Horário ao vivo de Maputo (UTC+2)
+   ============================================================ */
+function updateOpenStatus() {
+  let hour = 12;
+  try {
+    hour = parseInt(
+      new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Africa/Maputo",
+        hour: "2-digit",
+        hour12: false
+      }).format(new Date()),
+      10
+    );
+  } catch {
+    hour = new Date().getHours();
+  }
+
+  const isOpen = hour >= CONFIG.openHour && hour < CONFIG.closeHour;
+  const heroStatus = document.getElementById("heroOpenStatus");
+  const liveBox = document.getElementById("liveStatusBox");
+  const liveText = document.getElementById("statusText");
+
+  if (heroStatus) {
+    heroStatus.classList.toggle("closed", !isOpen);
+    heroStatus.textContent = isOpen
+      ? `Aberto agora · até às ${CONFIG.closeHour}h00`
+      : `Fechado · reabre às ${CONFIG.openHour}h00`;
+  }
+  if (liveBox && liveText) {
+    liveBox.classList.toggle("closed", !isOpen);
+    liveText.textContent = isOpen
+      ? `Aberto agora em Maputo`
+      : `Reabre às ${CONFIG.openHour}h00`;
+  }
+}
+
+/* ============================================================
+   Palco de Sabores (Don Molinico + MODE.)
    ============================================================ */
 function renderSpotlight(modeKey, animate = true) {
   const mode = SPOTLIGHT_MODES[modeKey];
@@ -354,6 +460,7 @@ function renderSpotlight(modeKey, animate = true) {
   if (!dish) return;
 
   state.spotlightMode = modeKey;
+  document.documentElement.style.setProperty("--mode-accent", mode.accent);
 
   document.querySelectorAll(".mode-btn").forEach((btn) => {
     const active = btn.dataset.mode === modeKey;
@@ -362,8 +469,10 @@ function renderSpotlight(modeKey, animate = true) {
   });
 
   const card = document.getElementById("spotlightCard");
+  const bgWord = document.getElementById("spotlightBgWord");
 
   const applyContent = () => {
+    bgWord.textContent = mode.bgWord;
     document.getElementById("spotlightImg").src = dish.image;
     document.getElementById("spotlightImg").alt = dish.name;
     document.getElementById("spotlightTitle").textContent = dish.name.replace(/\s*\(.*\)/, "");
@@ -376,14 +485,14 @@ function renderSpotlight(modeKey, animate = true) {
 
   if (animate) {
     if (card) card.classList.add("switching");
-    setTimeout(applyContent, 180);
+    setTimeout(applyContent, 220);
   } else {
     applyContent();
   }
 }
 
 /* ============================================================
-   02 — Cardápio e modal de filtro
+   Catálogo & Filtros
    ============================================================ */
 function renderZones() {
   const tbody = document.getElementById("zonesTableBody");
@@ -410,15 +519,23 @@ function wireStaticLinks() {
   document.getElementById("currentYear").textContent = String(new Date().getFullYear());
 
   const generalUrl = buildWhatsappUrl(
-    `Olá ${CONFIG.brandName}. Gostaria de consultar o cardápio e fazer um pedido.`
+    `Olá *${CONFIG.brandName}*! Gostaria de consultar o cardápio e fazer um pedido.`
   );
   const cateringUrl = buildWhatsappUrl(
-    `Olá ${CONFIG.brandName}. Gostaria de pedir um orçamento para evento ou almoço de empresa.`
+    `Olá *${CONFIG.brandName}*! Gostaria de pedir um orçamento para evento / almoço de empresa.`
   );
 
   document.querySelectorAll(".js-general-whatsapp").forEach((a) => (a.href = generalUrl));
   document.querySelectorAll(".js-catering-whatsapp").forEach((a) => (a.href = cateringUrl));
 }
+
+const TAG_LABELS = {
+  all: "Todos",
+  popular: "Mais pedidos",
+  spicy: "Com piri-piri",
+  traditional: "Tradicionais",
+  fresh: "Fresco do dia"
+};
 
 function getFilteredDishes(cat = state.activeCategory, tag = state.activeTag, queryStr = state.searchQuery) {
   const q = normalizeText(String(queryStr || "").trim());
@@ -511,25 +628,27 @@ function renderMenuGrid() {
 
   empty.hidden = true;
   grid.innerHTML = filtered
-    .map(
-      (dish) => `
-        <article class="dish-row">
+    .map((dish, idx) => {
+      return `
+        <article class="dish-row" style="animation-delay:${Math.min(idx * 45, 270)}ms">
           <div class="dish-thumb js-open-dish" data-dish-id="${dish.id}" role="button" tabindex="0" aria-label="Personalizar ${dish.name}">
             <img src="${dish.image}" alt="${dish.name}" />
           </div>
 
           <div class="dish-content">
-            <span class="dish-cat-label">${getCategoryLabel(dish.category)} · ${dish.prepTime} · ${dish.serving}</span>
+            <div class="dish-meta-row">
+              <span class="dish-cat-label">${getCategoryLabel(dish.category)} · ${dish.prepTime} · ${dish.serving}</span>
+            </div>
             <h3 class="dish-title js-open-dish" data-dish-id="${dish.id}">${dish.name}</h3>
             <p class="dish-desc">${dish.description}</p>
           </div>
 
           <div class="dish-side">
             <div class="dish-btns">
-              <button type="button" class="btn-row-add js-open-dish" data-dish-id="${dish.id}">
-                ${solarIcon("add-circle-bold")}<span>Pedir</span>
+              <button type="button" class="btn-card-add js-open-dish" data-dish-id="${dish.id}">
+                ${solarIcon("add-circle-bold")} Pedir
               </button>
-              <button type="button" class="icon-wa-dry js-quick-wa" data-dish-id="${dish.id}" aria-label="Pedir ${dish.name} no WhatsApp" title="WhatsApp directo">
+              <button type="button" class="icon-wa-round js-quick-wa" data-dish-id="${dish.id}" aria-label="Pedir ${dish.name} no WhatsApp" title="WhatsApp directo">
                 ${solarIcon("chat-round-call-bold")}
               </button>
             </div>
@@ -539,13 +658,13 @@ function renderMenuGrid() {
             </div>
           </div>
         </article>
-      `
-    )
+      `;
+    })
     .join("");
 }
 
 /* ============================================================
-   Drawer de personalização
+   Drawer de Personalização
    ============================================================ */
 function openDishModal(dishId) {
   const dish = MENU_ITEMS.find((d) => d.id === dishId);
@@ -564,6 +683,8 @@ function openDishModal(dishId) {
   document.getElementById("modalSpecPrep").textContent = dish.prepTime;
   document.getElementById("dishNotesInput").value = "";
   document.getElementById("modalQtyValue").textContent = "1";
+
+  document.getElementById("modalDishBadges").innerHTML = "";
 
   const sidesFs = document.getElementById("sidesFieldset");
   const sidesList = document.getElementById("sidesList");
@@ -632,10 +753,7 @@ function openDishModal(dishId) {
 function closeDishModal() {
   document.getElementById("dishModalBackdrop").hidden = true;
   state.currentModalDish = null;
-  if (
-    document.getElementById("cartDrawerBackdrop").hidden &&
-    document.getElementById("filterModalBackdrop").hidden
-  ) {
+  if (document.getElementById("cartDrawerBackdrop").hidden) {
     document.body.classList.remove("no-scroll");
   }
 }
@@ -672,11 +790,19 @@ function updateModalTotal() {
 }
 
 /* ============================================================
-   Carrinho e WhatsApp
+   Carrinho & WhatsApp
    ============================================================ */
 function cartKey(item) {
   const ex = (item.extras || []).map((e) => e.id).sort().join(",");
   return [item.id, item.selectedSide || "", item.selectedSpice || "", ex, item.notes || ""].join("|");
+}
+
+function bounceCartPill() {
+  const pill = document.getElementById("openCartBtn");
+  if (!pill) return;
+  pill.classList.remove("bump");
+  void pill.offsetWidth;
+  pill.classList.add("bump");
 }
 
 function addToCart(item) {
@@ -686,6 +812,7 @@ function addToCart(item) {
   else state.cart.push({ ...item, key });
   saveCart();
   renderCart();
+  bounceCartPill();
   showToast(`${item.qty}× ${item.name} adicionado`);
 }
 
@@ -781,7 +908,7 @@ function buildOrderMessage() {
   const changeFor = document.getElementById("cashChangeFor").value.trim();
   const generalNote = document.getElementById("orderGeneralNote").value.trim();
 
-  const lines = [`*Novo pedido — ${CONFIG.brandName}*`, "", "*Itens:*"];
+  const lines = [`*NOVO PEDIDO — ${CONFIG.brandName.toUpperCase()}*`, "", "*Itens:*"];
   state.cart.forEach((item, idx) => {
     lines.push(`${idx + 1}. *${item.qty}x ${item.name}* — ${formatMT(item.unitPrice * item.qty)}`);
     if (item.selectedSide) lines.push(`   • Acomp.: ${item.selectedSide}`);
@@ -799,16 +926,16 @@ function buildOrderMessage() {
     lines.push(`*Total: ${formatMT(subtotal)}*`);
   }
 
-  lines.push("", "*Dados do cliente:*", `• Nome: ${name || "Por indicar"}`);
+  lines.push("", "*Dados do Cliente:*", `• Nome: ${name || "[Por indicar]"}`);
   if (phone) lines.push(`• Contacto: ${phone}`);
   if (state.deliveryMode === "entrega") {
-    lines.push(`• Bairro: ${zone.name}`, `• Endereço/Ref.: ${address || "Por indicar"}`);
+    lines.push(`• Bairro: ${zone.name}`, `• Endereço/Ref.: ${address || "[Por indicar]"}`);
   } else {
     lines.push(`• Levantamento: ${pickupTime}`, `• Balcão: ${CONFIG.address}`);
   }
   lines.push(`• Pagamento: ${payment}${payment === "Dinheiro" && changeFor ? ` (troco para ${changeFor})` : ""}`);
   if (generalNote) lines.push(`• Nota geral: ${generalNote}`);
-  lines.push("", "Obrigado. Aguardo confirmação do tempo de preparo.");
+  lines.push("", "Obrigado! Aguardo confirmação do tempo de preparo.");
   return lines.join("\n");
 }
 
@@ -818,7 +945,7 @@ function updatePreview() {
 }
 
 function sendSingleWa(dish, sel = null) {
-  const lines = [`Olá ${CONFIG.brandName}. Gostaria de encomendar:`];
+  const lines = [`Olá *${CONFIG.brandName}*! Gostaria de encomendar:`];
   if (sel) {
     lines.push(`• *${sel.qty}x ${sel.name}* — ${formatMT(sel.unitPrice * sel.qty)}`);
     if (sel.selectedSide) lines.push(`  Acompanhamento: ${sel.selectedSide}`);
@@ -828,9 +955,9 @@ function sendSingleWa(dish, sel = null) {
   } else {
     lines.push(`• *1x ${dish.name}* — ${formatMT(dish.price)}`);
   }
-  lines.push("", "Podem confirmar disponibilidade e tempo de preparo?");
+  lines.push("", "Podem confirmar disponibilidade e tempo de preparo? Obrigado!");
   window.open(buildWhatsappUrl(lines.join("\n")), "_blank", "noopener,noreferrer");
-  showToast("A abrir WhatsApp", "wa");
+  showToast("A abrir WhatsApp…", "wa");
 }
 
 function submitCartWa() {
@@ -840,7 +967,7 @@ function submitCartWa() {
   if (state.cart.length === 0) return;
 
   if (!name.value.trim()) {
-    err.textContent = "Indique o seu nome para identificar o pedido.";
+    err.textContent = "Por favor, indique o seu nome.";
     err.hidden = false;
     name.focus();
     return;
@@ -853,7 +980,7 @@ function submitCartWa() {
   }
   err.hidden = true;
   window.open(buildWhatsappUrl(buildOrderMessage()), "_blank", "noopener,noreferrer");
-  showToast("Pedido pronto no WhatsApp", "wa");
+  showToast("Pedido pronto no WhatsApp!", "wa");
 }
 
 function openCartDrawer() {
@@ -864,10 +991,7 @@ function openCartDrawer() {
 
 function closeCartDrawer() {
   document.getElementById("cartDrawerBackdrop").hidden = true;
-  if (
-    document.getElementById("dishModalBackdrop").hidden &&
-    document.getElementById("filterModalBackdrop").hidden
-  ) {
+  if (document.getElementById("dishModalBackdrop").hidden) {
     document.body.classList.remove("no-scroll");
   }
 }
@@ -876,16 +1000,23 @@ function closeCartDrawer() {
    Eventos
    ============================================================ */
 function bindEvents() {
+  // Scroll progress, header crest collapse & floating WhatsApp
   const header = document.getElementById("siteHeader");
   const fab = document.getElementById("floatingWaBtn");
+  const prog = document.getElementById("scrollProgress");
   const onScroll = () => {
     const y = window.scrollY;
-    header.classList.toggle("scrolled", y > 80);
-    if (fab) fab.classList.toggle("visible", y > 400);
+    header.classList.toggle("scrolled", y > 90);
+    if (fab) fab.classList.toggle("visible", y > 420);
+    if (prog) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      prog.style.width = `${max > 0 ? Math.min(100, (y / max) * 100) : 0}%`;
+    }
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  // Mobile menu
   const mobileDrawer = document.getElementById("mobileDrawer");
   document.getElementById("mobileMenuBtn").addEventListener("click", () => {
     mobileDrawer.hidden = false;
@@ -900,6 +1031,7 @@ function bindEvents() {
     if (e.target === mobileDrawer || e.target.closest(".mobile-nav-links a")) closeMobile();
   });
 
+  // Spotlight Mode Switcher
   document.getElementById("modeSwitcher").addEventListener("click", (e) => {
     const btn = e.target.closest(".mode-btn");
     if (!btn || btn.dataset.mode === state.spotlightMode) return;
@@ -913,6 +1045,7 @@ function bindEvents() {
     if (dish) sendSingleWa(dish);
   });
 
+  // Story Carousel (Càphê 50/50 split)
   document.querySelector(".story-controls").addEventListener("click", (e) => {
     const tab = e.target.closest(".story-tab");
     if (!tab) return;
@@ -925,6 +1058,7 @@ function bindEvents() {
     document.querySelectorAll(".story-slide").forEach((s) => s.classList.toggle("active", s.dataset.slide === idx));
   });
 
+  // Filter modal toast & search
   const resetAllFilters = () => {
     state.activeCategory = "all";
     state.activeTag = "all";
@@ -973,6 +1107,7 @@ function bindEvents() {
   });
   document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
 
+  // Menu cards
   const grid = document.getElementById("menuGrid");
   grid.addEventListener("click", (e) => {
     const wa = e.target.closest(".js-quick-wa");
@@ -994,6 +1129,7 @@ function bindEvents() {
     }
   });
 
+  // Combo familiar
   document.getElementById("addFamilyComboBtn").addEventListener("click", () => {
     addToCart({
       id: FAMILY_COMBO.id,
@@ -1020,6 +1156,7 @@ function bindEvents() {
     });
   });
 
+  // Dish customization drawer
   document.getElementById("closeDishModalBtn").addEventListener("click", closeDishModal);
   document.getElementById("dishModalBackdrop").addEventListener("click", (e) => {
     if (e.target.id === "dishModalBackdrop") closeDishModal();
@@ -1050,6 +1187,7 @@ function bindEvents() {
     if (sel && state.currentModalDish) sendSingleWa(state.currentModalDish, sel);
   });
 
+  // Cart drawer
   document.getElementById("openCartBtn").addEventListener("click", openCartDrawer);
   document.getElementById("openCartFromSteps").addEventListener("click", openCartDrawer);
   document.getElementById("mobileOpenCartBtn").addEventListener("click", openCartDrawer);
@@ -1076,6 +1214,7 @@ function bindEvents() {
     if (rem) return removeCartItem(rem.dataset.key);
   });
 
+  // Delivery / Pickup toggle
   const dBtn = document.getElementById("modeDeliveryBtn");
   const pBtn = document.getElementById("modePickupBtn");
   const setMode = (mode) => {
@@ -1107,7 +1246,7 @@ function bindEvents() {
   document.getElementById("copyMessageBtn").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(buildOrderMessage());
-      showToast("Mensagem copiada", "wa");
+      showToast("Mensagem copiada!", "wa");
     } catch {
       showToast("Seleccione e copie o texto acima");
     }
@@ -1133,5 +1272,6 @@ document.addEventListener("DOMContentLoaded", () => {
   renderMenuGrid();
   renderCart();
   bindEvents();
-  initScrollReveal();
+  initScrollRevealAndChapters();
+  initPreloader();
 });
