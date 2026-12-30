@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Sabor da Baía — Takeaway Moçambicano · Maputo</title>
+  <title>Sabor da Baía — Takeaway moçambicano em Maputo</title>
   <meta
     name="description"
-    content="Nova tradição moçambicana na brasa em Maputo. Frango à cafreal, caril de camarão, matapa caseira e grelhados com pedido rápido via WhatsApp."
+    content="Cozinha moçambicana na brasa em Maputo. Frango à cafreal, caril de camarão, matapa caseira e grelhados com pedido rápido via WhatsApp."
   />
-  <meta property="og:title" content="Sabor da Baía — Takeaway Moçambicano em Maputo" />
+  <meta property="og:title" content="Sabor da Baía — Takeaway moçambicano em Maputo" />
   <meta
     property="og:description"
-    content="Explore o cardápio por modo de sabor, personalize o seu prato e envie o pedido directamente pelo WhatsApp."
+    content="Explore o cardápio, personalize o seu prato e envie o pedido directamente pelo WhatsApp."
   />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/logo-sabor-baia.png" />
@@ -22,30 +22,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Preloader curto (estilo Don Molinico / MODE.) -->
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader-inner">
-      <div class="preloader-crest">
-        <img src="assets/logo-shield.png" alt="Sabor da Baía" class="preloader-logo-img" />
-      </div>
-      <p class="preloader-label">A acender a brasa em Maputo</p>
-      <div class="preloader-bar"><span id="preloaderProgress"></span></div>
-    </div>
-  </div>
+  <!-- Faixa fina de identidade no topo -->
+  <div class="brand-rule" aria-hidden="true"></div>
 
-  <!-- Barra de progresso de scroll -->
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-
-  <!-- Faixa quadriculada de toldo no topo (inspirada na Càphê Roasters) -->
-  <div class="awning-strip" aria-hidden="true"></div>
-
-  <!-- Cabeçalho com brasão central retráctil (inspirado no Don Molinico) -->
+  <!-- Cabeçalho limpo e quieto com brasão central -->
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
       <nav class="nav-side nav-left" aria-label="Navegação esquerda">
@@ -54,31 +40,31 @@
       </nav>
 
       <a href="#topo" class="crest-badge" id="crestBadge" aria-label="Sabor da Baía — Início">
-        <span class="crest-icon crest-logo-wrap">
+        <span class="crest-icon">
           <img src="assets/logo-shield.png" alt="Logo Sabor da Baía" class="crest-logo-img" />
         </span>
         <span class="crest-wordmark">
           <strong>Sabor da Baía</strong>
-          <small>Maputo · Desde 2018</small>
+          <small>Desde 2018</small>
         </span>
       </a>
 
       <nav class="nav-side nav-right" aria-label="Navegação direita">
-        <a href="#historia" class="nav-link">Nossa Casa</a>
+        <a href="#historia" class="nav-link">Nossa casa</a>
         <a href="#localizacao" class="nav-link">Contactos</a>
       </nav>
 
       <div class="header-utils">
         <button
           type="button"
-          class="cart-pill"
+          class="cart-btn"
           id="openCartBtn"
           aria-label="Abrir pedido"
           aria-controls="cartDrawer"
         >
-          <span class="cart-pill-icon" data-solar="bag-4-bold"></span>
-          <span class="cart-pill-label">Pedido</span>
-          <span class="cart-pill-count" id="headerCartCount">0</span>
+          <span class="icon-box" data-solar="bag-4-bold"></span>
+          <span class="cart-btn-label">Pedido</span>
+          <span class="cart-btn-count" id="headerCartCount">0</span>
         </button>
 
         <button
@@ -99,51 +85,38 @@
   <div class="mobile-drawer" id="mobileDrawer" hidden>
     <div class="mobile-drawer-panel">
       <div class="mobile-drawer-head">
-        <strong>Sabor da Baía</strong>
+        <span class="mobile-brand-row">
+          <img src="assets/logo-shield.png" alt="" class="mobile-logo-sm" />
+          <strong>Sabor da Baía</strong>
+        </span>
         <button type="button" class="icon-btn" id="closeMobileMenuBtn" aria-label="Fechar menu">
           <span data-solar="close-circle-bold"></span>
         </button>
       </div>
       <nav class="mobile-nav-links" aria-label="Menu móvel">
-        <a href="#destaque"><span class="nav-num">01</span> Palco de Sabores</a>
-        <a href="#cardapio"><span class="nav-num">02</span> Cardápio Completo</a>
-        <a href="#historia"><span class="nav-num">03</span> Nossa Casa</a>
-        <a href="#passos"><span class="nav-num">04</span> Como Pedir</a>
-        <a href="#localizacao"><span class="nav-num">05</span> Horários &amp; Zonas</a>
+        <a href="#destaque"><span class="nav-num">01</span> Escolha o seu modo</a>
+        <a href="#cardapio"><span class="nav-num">02</span> Cardápio completo</a>
+        <a href="#historia"><span class="nav-num">03</span> Nossa casa</a>
+        <a href="#passos"><span class="nav-num">04</span> Como pedir</a>
+        <a href="#localizacao"><span class="nav-num">05</span> Horários e zonas</a>
       </nav>
-      <a href="#" class="btn btn-emerald btn-block js-general-whatsapp" target="_blank" rel="noopener noreferrer">
-        <span data-solar="chat-round-dots-bold"></span>
-        Conversar no WhatsApp
+      <a href="#" class="btn btn-whatsapp btn-block js-general-whatsapp" target="_blank" rel="noopener noreferrer">
+        <span class="icon-box" data-solar="chat-round-dots-bold"></span>
+        <span>Conversar no WhatsApp</span>
       </a>
     </div>
   </div>
 
-  <!-- Navegação lateral de capítulos (inspirada na MODE.) -->
-  <aside class="chapter-rail" aria-label="Capítulos da página">
-    <a href="#topo" class="chapter-dot active" data-section="topo" aria-label="Início"><span>Início</span></a>
-    <a href="#destaque" class="chapter-dot" data-section="destaque" aria-label="Sabores"><span>Sabores</span></a>
-    <a href="#cardapio" class="chapter-dot" data-section="cardapio" aria-label="Cardápio"><span>Cardápio</span></a>
-    <a href="#historia" class="chapter-dot" data-section="historia" aria-label="Nossa Casa"><span>Casa</span></a>
-    <a href="#postais" class="chapter-dot" data-section="postais" aria-label="Galeria"><span>Brasa</span></a>
-    <a href="#passos" class="chapter-dot" data-section="passos" aria-label="Como Pedir"><span>Pedir</span></a>
-    <a href="#localizacao" class="chapter-dot" data-section="localizacao" aria-label="Localização"><span>Zonas</span></a>
-  </aside>
-
   <main id="topo">
-    <!-- HERO: Logo + Wordmark monumental + foto chanfrada + selo giratório -->
+    <!-- Hero: Logo + título editorial + banquete moçambicano -->
     <section class="hero-section">
-      <div class="container hero-top">
-        <div class="hero-logo-wrap reveal">
-          <img src="assets/logo-shield.png" alt="Logo Sabor da Baía" class="hero-logo-mark" />
-        </div>
-        <h1 class="hero-wordmark" aria-label="Sabor da Baía">
-          <span class="word-line"><span class="word-inner">Sabor</span></span>
-          <span class="word-line accent-line"><span class="word-inner">da Baía<em class="word-dot">.</em></span></span>
-        </h1>
+      <div class="container hero-top enter">
+        <img src="assets/logo-shield.png" alt="Logo Sabor da Baía" class="hero-logo-mark" />
+        <h1 class="hero-title">Sabor da Baía</h1>
       </div>
 
-      <div class="container hero-stage">
-        <div class="hero-photo-frame reveal">
+      <div class="container hero-stage enter enter-delay">
+        <div class="hero-photo-frame">
           <img
             src="assets/hero-feast.jpg"
             alt="Mesa moçambicana do Sabor da Baía com frango à cafreal, caril de camarão, matapa, arroz e chamussas"
@@ -151,151 +124,112 @@
           />
           <div class="hero-photo-scrim" aria-hidden="true"></div>
 
-          <!-- Selo circular giratório (Càphê + Don Molinico) -->
-          <div class="rotating-stamp" aria-hidden="true">
-            <svg viewBox="0 0 140 140" class="stamp-ring">
-              <defs>
-                <path id="stampCircle" d="M 70, 70 m -52, 0 a 52,52 0 1,1 104,0 a 52,52 0 1,1 -104,0" />
-              </defs>
-              <text>
-                <textPath href="#stampCircle" startOffset="0%" textLength="316" lengthAdjust="spacing">
-                  • NA BRASA • MAPUTO • DESDE 2018 •
-                </textPath>
-              </text>
-            </svg>
-            <div class="stamp-center stamp-logo-wrap">
-              <img src="assets/logo-shield.png" alt="" />
-            </div>
-          </div>
-
           <div class="hero-overlay-copy">
             <p class="hero-lead">
-              <strong>Nova tradição moçambicana</strong> para levar: frango à cafreal no carvão,
-              caril de camarão tigre e matapa cremosa. Monte o seu prato e envie em segundos no WhatsApp.
+              Frango à cafreal no carvão, caril de camarão tigre e matapa cremosa para levar.
+              Monte o seu prato e envie em segundos pelo WhatsApp.
             </p>
             <div class="hero-actions">
-              <a href="#cardapio" class="btn btn-crimson">
-                <span data-solar="plate-bold"></span>
-                Ver Cardápio
+              <a href="#cardapio" class="btn btn-primary">
+                <span class="icon-box" data-solar="plate-bold"></span>
+                <span>Ver cardápio</span>
               </a>
-              <a href="#" class="btn btn-emerald js-general-whatsapp" target="_blank" rel="noopener noreferrer">
-                <span data-solar="chat-round-call-bold"></span>
-                Pedir via WhatsApp
+              <a href="#" class="btn btn-whatsapp js-general-whatsapp" target="_blank" rel="noopener noreferrer">
+                <span class="icon-box" data-solar="chat-round-call-bold"></span>
+                <span>Pedir via WhatsApp</span>
               </a>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Marquee cinética contínua sem ícones -->
-      <div class="marquee-band" aria-hidden="true">
-        <div class="marquee-track">
-          <span>FRANGO À CAFREAL</span>
-          <span>CARIL DE CAMARÃO</span>
-          <span>MATAPA COM XIMA</span>
-          <span>PEIXE DO DIA</span>
-          <span>ENTREGA EM 30 MIN</span>
-          <span>M-PESA &amp; E-MOLA</span>
-          <span>FRANGO À CAFREAL</span>
-          <span>CARIL DE CAMARÃO</span>
-          <span>MATAPA COM XIMA</span>
-          <span>PEIXE DO DIA</span>
-          <span>ENTREGA EM 30 MIN</span>
-          <span>M-PESA &amp; E-MOLA</span>
+      <!-- Faixa editorial estática sem ícones nem linha vermelha -->
+      <div class="highlights-strip" aria-label="Destaques da cozinha">
+        <div class="container highlights-track">
+          <span>Frango à cafreal</span>
+          <span>Caril de camarão</span>
+          <span>Matapa com xima</span>
+          <span>Peixe do dia</span>
+          <span>Entrega em 30 min</span>
+          <span>M-Pesa e e-Mola</span>
         </div>
       </div>
     </section>
 
-    <!-- PALCO DE SABORES: fundo açafrão (Don Molinico) + toggle de modo (MODE.) -->
-    <section class="spotlight-section" id="destaque" aria-label="Palco de sabores em destaque">
+    <!-- 01 — Escolha o seu modo (card unificado, imagem integrada, sem pontos nem etiquetas) -->
+    <section class="spotlight-section" id="destaque" aria-label="Escolha o seu modo">
       <div class="container">
         <div class="spotlight-head reveal">
-          <p class="micro-eyebrow dark">01 — Escolha o seu modo</p>
-          <!-- Toggle escuro estilo hardware (MODE.) -->
+          <p class="eyebrow">01 — Escolha o seu modo</p>
           <div class="mode-switcher" id="modeSwitcher" role="tablist" aria-label="Modos de sabor">
-            <button type="button" class="mode-btn active" role="tab" aria-selected="true" data-mode="brasa">
-              <span>Brasa</span>
-            </button>
-            <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="marisco">
-              <span>Marisco</span>
-            </button>
-            <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="matapa">
-              <span>Matapa</span>
-            </button>
-            <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="petiscos">
-              <span>Petiscos</span>
-            </button>
+            <button type="button" class="mode-btn active" role="tab" aria-selected="true" data-mode="brasa">Brasa</button>
+            <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="marisco">Marisco</button>
+            <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="matapa">Matapa</button>
+            <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="petiscos">Petiscos</button>
           </div>
         </div>
 
-        <div class="spotlight-stage" id="spotlightStage">
-          <!-- Texto gigante atrás do card -->
-          <div class="spotlight-bg-word" id="spotlightBgWord" aria-hidden="true">CAFREAL</div>
+        <article class="spotlight-card reveal" id="spotlightCard">
+          <div class="spotlight-visual">
+            <img id="spotlightImg" src="assets/frango-cafreal.jpg" alt="Frango à Cafreal" />
+          </div>
 
-          <article class="spotlight-card" id="spotlightCard">
-            <div class="spotlight-visual" id="spotlightVisual">
-              <img id="spotlightImg" src="assets/frango-cafreal.jpg" alt="Frango à Cafreal" />
-            </div>
+          <div class="spotlight-info">
+            <h2 class="spotlight-title" id="spotlightTitle">Frango à cafreal</h2>
+            <p class="spotlight-desc" id="spotlightDesc">
+              Meio frango grelhado lentamente sobre carvão natural, pincelado com alho, coentros, limão e piri-piri moçambicano.
+            </p>
 
-            <div class="spotlight-info" id="spotlightInfo">
-              <h2 class="spotlight-title" id="spotlightTitle">Frango à Cafreal</h2>
-              <p class="spotlight-desc" id="spotlightDesc">
-                Meio frango grelhado lentamente sobre carvão natural, pincelado com alho, coentros, limão e piri-piri moçambicano.
-              </p>
-
-              <!-- Grelha técnica 3 colunas (MODE.) -->
-              <div class="spec-grid">
-                <div>
-                  <small>Porção</small>
-                  <strong id="spotlightServing">1 pessoa</strong>
-                </div>
-                <div>
-                  <small>Preparo</small>
-                  <strong id="spotlightPrep">20 min</strong>
-                </div>
-                <div>
-                  <small>Preço</small>
-                  <strong id="spotlightPrice">480 MT</strong>
-                </div>
+            <div class="spec-grid">
+              <div>
+                <small>Porção</small>
+                <strong id="spotlightServing">1 pessoa</strong>
               </div>
-
-              <div class="spotlight-actions">
-                <button type="button" class="btn btn-ink" id="spotlightAddBtn">
-                  <span data-solar="add-circle-bold"></span>
-                  <span>Personalizar<span class="hide-xs"> &amp; Pedir</span></span>
-                </button>
-                <button type="button" class="btn btn-emerald" id="spotlightWaBtn">
-                  <span data-solar="chat-round-call-bold"></span>
-                  <span>WhatsApp<span class="hide-xs"> Directo</span></span>
-                </button>
+              <div>
+                <small>Preparo</small>
+                <strong id="spotlightPrep">20 min</strong>
+              </div>
+              <div>
+                <small>Preço</small>
+                <strong id="spotlightPrice" class="price-inline-accent">480 MT</strong>
               </div>
             </div>
-          </article>
-        </div>
+
+            <div class="spotlight-actions">
+              <button type="button" class="btn btn-dark" id="spotlightAddBtn">
+                <span class="icon-box" data-solar="add-circle-bold"></span>
+                <span>Personalizar<span class="hide-xs"> e pedir</span></span>
+              </button>
+              <button type="button" class="btn btn-whatsapp" id="spotlightWaBtn">
+                <span class="icon-box" data-solar="chat-round-call-bold"></span>
+                <span>WhatsApp<span class="hide-xs"> directo</span></span>
+              </button>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- CARDÁPIO COMPLETO -->
+    <!-- 02 — Cardápio completo (barra limpa + modal toast de filtro + lista horizontal plana) -->
     <section class="catalog-section" id="cardapio">
       <div class="container">
         <div class="catalog-header reveal">
           <div>
-            <p class="micro-eyebrow crimson">02 — Cardápio Completo</p>
-            <h2 class="display-title">Todos os sabores da nossa cozinha.</h2>
+            <p class="eyebrow accent">02 — Cardápio completo</p>
+            <h2 class="section-title">Todos os sabores da nossa cozinha</h2>
           </div>
           <p class="catalog-lead">
-            Escolha os seus pratos favoritos, personalize e envie a lista pronta para o nosso WhatsApp.
+            Escolha os seus pratos, personalize os acompanhamentos e envie o pedido pelo WhatsApp.
           </p>
         </div>
 
-        <!-- Barra limpa: pesquisa + botão ícone de filtro (abre modal toast) -->
-        <div class="catalog-toolbar-clean">
+        <div class="catalog-toolbar">
           <div class="search-wrap">
             <span class="search-icon" data-solar="rounded-magnifer-bold"></span>
             <input
               type="search"
               id="menuSearch"
-              placeholder="Procurar prato…"
+              placeholder="Procurar"
               aria-label="Procurar prato"
             />
           </div>
@@ -307,7 +241,7 @@
             aria-haspopup="dialog"
             aria-controls="filterModal"
           >
-            <span data-solar="tuning-2-bold"></span>
+            <span class="icon-box" data-solar="tuning-2-bold"></span>
             <span>Filtrar</span>
             <span class="filter-count-badge" id="activeFilterCount" hidden>0</span>
           </button>
@@ -318,27 +252,26 @@
           <button type="button" class="clear-inline-btn" id="clearActiveFiltersBtn">Limpar filtros</button>
         </div>
 
-        <!-- Grelha de pratos -->
-        <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+        <div class="menu-list" id="menuGrid" aria-live="polite"></div>
 
         <div class="menu-empty" id="menuEmpty" hidden>
-          <span data-solar="danger-circle-bold"></span>
-          <p>Não encontrámos nenhum prato com esses filtros.</p>
-          <button type="button" class="btn btn-outline-ink" id="resetFiltersBtn">Mostrar todo o cardápio</button>
+          <span class="empty-inline-ico" data-solar="danger-circle-bold"></span>
+          <p>Nenhum prato corresponde aos filtros escolhidos.</p>
+          <button type="button" class="btn btn-outline" id="resetFiltersBtn">Mostrar todo o cardápio</button>
         </div>
       </div>
 
-      <!-- Destaque Caixa Familiar (encostando nas laterais) -->
-      <aside class="combo-card reveal" aria-label="Caixa Familiar da Baía">
+      <!-- Caixa familiar full-bleed (bordas encostando nas laterais, sem selo Poupa) -->
+      <aside class="combo-card reveal" aria-label="Caixa familiar da Baía">
         <div class="combo-media">
-          <img src="assets/hero-feast.jpg" alt="Caixa Familiar da Baía para 4 pessoas" />
+          <img src="assets/hero-feast.jpg" alt="Caixa familiar da Baía para 4 pessoas" />
         </div>
         <div class="combo-content">
-          <p class="micro-eyebrow gold">Para Família ou Escritório</p>
-          <h3>Caixa Familiar da Baía <em>(4 pessoas)</em></h3>
+          <p class="eyebrow light">Para família ou escritório</p>
+          <h3>Caixa familiar da Baía <span>(4 pessoas)</span></h3>
           <p>
-            1 Frango inteiro à cafreal na brasa + dose generosa de Matapa com camarão +
-            2 doses de arroz branco + batata frita caseira + 6 chamussas + molho piri-piri da casa.
+            1 frango inteiro à cafreal na brasa, matapa com camarão, 2 doses de arroz branco,
+            batata frita caseira, 6 chamussas e molho piri-piri da casa.
           </p>
           <div class="combo-bottom">
             <div class="combo-pricing">
@@ -346,13 +279,13 @@
               <strong>1 650 MT</strong>
             </div>
             <div class="combo-btns">
-              <button type="button" class="btn btn-saffron" id="addFamilyComboBtn">
-                <span data-solar="bag-check-bold"></span>
-                Adicionar Caixa
+              <button type="button" class="btn btn-light" id="addFamilyComboBtn">
+                <span class="icon-box" data-solar="bag-check-bold"></span>
+                <span>Adicionar caixa</span>
               </button>
               <button type="button" class="btn btn-ghost-light" id="directFamilyComboWaBtn">
-                <span data-solar="chat-round-call-bold"></span>
-                WhatsApp
+                <span class="icon-box" data-solar="chat-round-call-bold"></span>
+                <span>WhatsApp</span>
               </button>
             </div>
           </div>
@@ -360,43 +293,43 @@
       </aside>
     </section>
 
-    <!-- SECÇÃO 50/50 EMERALD SPLIT + CARROSSEL (inspirada na Càphê Roasters) -->
+    <!-- 03 — Nossa casa (botões verticais alinhados, sem círculo sobreposto) -->
     <section class="split-story" id="historia">
       <div class="split-left">
-        <p class="micro-eyebrow light">03 — Nossa Casa</p>
+        <p class="eyebrow light">03 — Nossa casa</p>
         <div class="story-slides" id="storySlides">
           <article class="story-slide active" data-slide="0">
-            <h2>Cozinha de brasa, alma de Maputo.</h2>
+            <h2>Cozinha de brasa, alma de Maputo</h2>
             <p>
-              Desde 2018 que o <strong>Sabor da Baía</strong> junta receitas de família e grelhados
-              a carvão natural na Polana Cimento. Mais de 45 000 refeições entregues quentes em embalagens kraft térmicas.
+              Desde 2018 o Sabor da Baía prepara receitas de família e grelhados a carvão natural
+              na Polana Cimento, entregues quentes em embalagens kraft térmicas.
             </p>
           </article>
           <article class="story-slide" data-slide="1">
-            <h2>Do Mercado do Peixe para a grelha.</h2>
+            <h2>Do Mercado do Peixe para a grelha</h2>
             <p>
-              Todas as manhãs escolhemos pargo fresco, lulas, camarão tigre, folhas de mandioca tenras
-              e amendoim moído na hora. Zero atalhos, leite de coco natural todos os dias.
+              Todas as manhãs seleccionamos pargo fresco, lulas, camarão tigre, folhas de mandioca
+              e amendoim moído na hora, com leite de coco natural feito no dia.
             </p>
           </article>
           <article class="story-slide" data-slide="2">
-            <h2>Almoços de equipa &amp; eventos.</h2>
+            <h2>Almoços de equipa e eventos</h2>
             <p>
               Preparamos tabuleiros de chamussas, frangos à cafreal e caixas familiares para escritórios,
-              aniversários e encontros em Maputo. Peça orçamento directo pelo WhatsApp.
+              aniversários e encontros em Maputo. Peça orçamento pelo WhatsApp.
             </p>
           </article>
         </div>
 
         <div class="story-controls" role="tablist" aria-label="Histórias da casa">
-          <button type="button" class="story-tab active" data-slide="0" role="tab" aria-selected="true">Nossa Brasa</button>
+          <button type="button" class="story-tab active" data-slide="0" role="tab" aria-selected="true">Nossa brasa</button>
           <button type="button" class="story-tab" data-slide="1" role="tab" aria-selected="false">Ingredientes</button>
           <button type="button" class="story-tab" data-slide="2" role="tab" aria-selected="false">Eventos</button>
         </div>
 
-        <a href="#" class="wavy-link light js-catering-whatsapp" target="_blank" rel="noopener noreferrer">
+        <a href="#" class="sig-link light js-catering-whatsapp" target="_blank" rel="noopener noreferrer">
           <span>Falar connosco para eventos</span>
-          <span data-solar="arrow-right-bold"></span>
+          <span class="icon-box" data-solar="arrow-right-bold"></span>
         </a>
       </div>
 
@@ -405,60 +338,67 @@
       </div>
     </section>
 
-    <!-- POSTAIS INCLINADOS (inspirado no Don Molinico) -->
-    <section class="postcards-section" id="postais">
+    <!-- Galeria editorial alinhada (sem rotações de template) -->
+    <section class="gallery-section" id="galeria">
       <div class="container">
-        <div class="postcards-head reveal">
-          <span class="micro-label">Desde 2018</span>
-          <h2>Sabor que junta a mesa inteira</h2>
-          <span class="micro-label">Polana Cimento</span>
+        <div class="gallery-head reveal">
+          <h2 class="section-title">Sabor que junta a mesa inteira</h2>
+          <p class="gallery-meta">Pratos preparados na hora todos os dias</p>
         </div>
 
-        <div class="postcards-fan" aria-label="Galeria de pratos Sabor da Baía">
-          <figure class="postcard pc-1">
-            <img src="assets/frango-cafreal.jpg" alt="Frango à Cafreal" />
-            <figcaption>Frango à Cafreal</figcaption>
+        <div class="gallery-grid" aria-label="Galeria de pratos Sabor da Baía">
+          <figure class="gallery-item reveal">
+            <div class="gallery-img-wrap">
+              <img src="assets/frango-cafreal.jpg" alt="Frango à cafreal" />
+            </div>
+            <figcaption>Frango à cafreal</figcaption>
           </figure>
-          <figure class="postcard pc-2">
-            <img src="assets/caril-camarao.jpg" alt="Caril de Camarão" />
-            <figcaption>Caril de Camarão</figcaption>
+          <figure class="gallery-item reveal">
+            <div class="gallery-img-wrap">
+              <img src="assets/caril-camarao.jpg" alt="Caril de camarão" />
+            </div>
+            <figcaption>Caril de camarão</figcaption>
           </figure>
-          <figure class="postcard pc-3">
-            <img src="assets/matapa-xima.jpg" alt="Matapa com Xima" />
-            <figcaption>Matapa &amp; Xima</figcaption>
+          <figure class="gallery-item reveal">
+            <div class="gallery-img-wrap">
+              <img src="assets/matapa-xima.jpg" alt="Matapa com xima" />
+            </div>
+            <figcaption>Matapa e xima</figcaption>
           </figure>
-          <figure class="postcard pc-4">
-            <img src="assets/chamussas-petiscos.jpg" alt="Chamussas e Badjias" />
-            <figcaption>Chamussas &amp; Badjias</figcaption>
+          <figure class="gallery-item reveal">
+            <div class="gallery-img-wrap">
+              <img src="assets/chamussas-petiscos.jpg" alt="Chamussas e badjias" />
+            </div>
+            <figcaption>Chamussas e badjias</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- LINHAS EDITORIAIS NUMERADAS 01–04 (inspiradas na Càphê Roasters) -->
+    <!-- Passos 01–04 -->
     <section class="editorial-rows-section" id="passos">
       <div class="container">
         <div class="editorial-row reveal">
           <span class="row-num">01</span>
           <div class="row-body">
-            <h3>Escolha os pratos e personalize ao seu gosto</h3>
-            <p>Adicione acompanhamentos (xima, arroz branco, batata ou kachumbari), nível de piri-piri e extras em poucos toques.</p>
+            <h3>Escolha os pratos e personalize</h3>
+            <p>Adicione acompanhamentos, nível de piri-piri e extras antes de finalizar.</p>
           </div>
-          <a href="#cardapio" class="wavy-link crimson">
+          <a href="#cardapio" class="sig-link accent">
             <span>Abrir cardápio</span>
-            <span data-solar="alt-arrow-right-bold"></span>
+            <span class="icon-box" data-solar="alt-arrow-right-bold"></span>
           </a>
         </div>
 
         <div class="editorial-row reveal">
           <span class="row-num">02</span>
           <div class="row-body">
-            <h3>Envie o pedido formatado pelo WhatsApp</h3>
-            <p>O resumo completo com valores em Meticais, bairro e notas vai pronto numa mensagem para confirmação imediata da cozinha.</p>
+            <h3>Envie o pedido pelo WhatsApp</h3>
+            <p>O resumo completo com valores em Meticais, bairro e notas segue pronto numa única mensagem.</p>
           </div>
-          <button type="button" class="wavy-link emerald" id="openCartFromSteps">
+          <button type="button" class="sig-link emerald" id="openCartFromSteps">
             <span>Ver o meu pedido</span>
-            <span data-solar="bag-4-bold"></span>
+            <span class="icon-box" data-solar="bag-4-bold"></span>
           </button>
         </div>
 
@@ -466,9 +406,9 @@
           <span class="row-num">03</span>
           <div class="row-body">
             <h3>Pague como preferir em Moçambique</h3>
-            <p>Aceitamos <strong>M-Pesa</strong>, <strong>e-Mola</strong>, <strong>M-Kesh</strong> e <strong>Dinheiro</strong> na entrega ou levantamento.</p>
+            <p>Aceitamos M-Pesa, e-Mola, M-Kesh e dinheiro na entrega ou levantamento.</p>
           </div>
-          <div class="row-icons" aria-label="Métodos de pagamento aceites">
+          <div class="row-logos" aria-label="Pagamentos móveis aceites">
             <span class="pay-logo-pill">
               <img src="assets/logo-mpesa.png" alt="M-Pesa" />
               <span>M-Pesa</span>
@@ -484,18 +424,18 @@
           <span class="row-num">04</span>
           <div class="row-body">
             <h3>Aberto todos os dias das 11h00 às 22h00</h3>
-            <p>Balcão de levantamento gratuito na Av. 24 de Julho, nº 1420 — Polana Cimento, Maputo. Última saída de entrega às 21h30.</p>
+            <p>Levantamento gratuito na Av. 24 de Julho, nº 1420 — Polana Cimento, Maputo. Última saída de entrega às 21h30.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- LOCALIZAÇÃO, CONTACTOS & TAXAS DE ENTREGA -->
+    <!-- Localização, contactos e taxas -->
     <section class="location-section" id="localizacao">
       <div class="container location-grid">
         <div class="loc-card reveal">
-          <p class="micro-eyebrow crimson">04 — Onde Estamos</p>
-          <h2>Balcão &amp; Contactos</h2>
+          <p class="eyebrow accent">04 — Onde estamos</p>
+          <h2 class="card-heading">Balcão e contactos</h2>
 
           <ul class="loc-list">
             <li>
@@ -509,27 +449,27 @@
               <span class="loc-ico" data-solar="clock-circle-bold"></span>
               <div>
                 <small>Horário</small>
-                <strong>Segunda a Domingo · 11h00 – 22h00</strong>
+                <strong>Segunda a domingo, 11h00 – 22h00</strong>
               </div>
             </li>
             <li>
               <span class="loc-ico" data-solar="phone-calling-rounded-bold"></span>
               <div>
-                <small>WhatsApp &amp; Telefone</small>
+                <small>WhatsApp e telefone</small>
                 <strong id="displayPhone">+258 83 475 1328</strong>
               </div>
             </li>
             <li>
               <span class="loc-ico" data-solar="letter-bold"></span>
               <div>
-                <small>Eventos &amp; Empresas</small>
+                <small>Eventos e empresas</small>
                 <strong>encomendas@sabordabaia.co.mz</strong>
               </div>
             </li>
           </ul>
 
           <div class="loc-payments" aria-label="Pagamentos aceites">
-            <small>Pagamentos móveis &amp; balcão</small>
+            <small>Pagamentos móveis e balcão</small>
             <div class="pay-logos-row">
               <img src="assets/logo-mpesa.png" alt="M-Pesa" class="pay-logo-sq" title="M-Pesa" />
               <img src="assets/logo-emola.png" alt="e-Mola" class="pay-logo-sq" title="e-Mola" />
@@ -538,13 +478,13 @@
           </div>
 
           <div class="loc-actions">
-            <a href="#" class="btn btn-emerald js-general-whatsapp" target="_blank" rel="noopener noreferrer">
-              <span data-solar="chat-round-call-bold"></span>
-              Pedir no WhatsApp
+            <a href="#" class="btn btn-whatsapp js-general-whatsapp" target="_blank" rel="noopener noreferrer">
+              <span class="icon-box" data-solar="chat-round-call-bold"></span>
+              <span>Pedir no WhatsApp</span>
             </a>
-            <a href="#" class="btn btn-outline-ink js-catering-whatsapp" target="_blank" rel="noopener noreferrer">
-              <span data-solar="users-group-rounded-bold"></span>
-              Orçamento Eventos
+            <a href="#" class="btn btn-outline js-catering-whatsapp" target="_blank" rel="noopener noreferrer">
+              <span class="icon-box" data-solar="users-group-rounded-bold"></span>
+              <span>Orçamento eventos</span>
             </a>
           </div>
         </div>
@@ -553,8 +493,8 @@
           <div class="zones-head">
             <span class="zones-ico" data-solar="scooter-bold"></span>
             <div>
-              <p class="micro-eyebrow dark">Estafeta Própria</p>
-              <h2>Taxas de Entrega</h2>
+              <p class="eyebrow">Estafeta própria</p>
+              <h2 class="card-heading">Taxas de entrega</h2>
             </div>
           </div>
 
@@ -570,8 +510,8 @@
           </table>
 
           <p class="zones-foot">
-            <span data-solar="shop-2-bold"></span>
-            Levantamento ao balcão é sempre gratuito. Outros bairros ou Matola sob consulta.
+            <span class="icon-box" data-solar="shop-2-bold"></span>
+            <span>Levantamento ao balcão gratuito. Outros bairros ou Matola sob consulta.</span>
           </p>
         </div>
       </div>
@@ -580,12 +520,12 @@
 
   <!-- Rodapé -->
   <footer class="site-footer">
-    <div class="awning-strip awning-footer" aria-hidden="true"></div>
+    <div class="brand-rule" aria-hidden="true"></div>
     <div class="container footer-top">
       <div class="footer-col-brand">
         <img src="assets/logo-shield.png" alt="Sabor da Baía" class="footer-logo-mark" />
-        <p class="footer-mini-tag">Takeaway · Grelhados · Maputo</p>
-        <p>Sabores moçambicanos preparados na brasa todos os dias com ingredientes frescos locais.</p>
+        <p class="footer-mini-tag">Sabor da Baía</p>
+        <p>Cozinha moçambicana preparada na brasa todos os dias em Maputo.</p>
         <div class="footer-pay-logos" aria-label="Aceitamos M-Pesa e e-Mola">
           <img src="assets/logo-mpesa.png" alt="M-Pesa" class="pay-logo-sq sm" />
           <img src="assets/logo-emola.png" alt="e-Mola" class="pay-logo-sq sm" />
@@ -593,22 +533,21 @@
       </div>
       <div class="footer-col">
         <h4>Explorar</h4>
-        <a href="#destaque">Palco de Sabores</a>
+        <a href="#destaque">Escolha o seu modo</a>
         <a href="#cardapio">Cardápio</a>
-        <a href="#historia">Nossa Casa</a>
-        <a href="#localizacao">Horários &amp; Zonas</a>
+        <a href="#historia">Nossa casa</a>
+        <a href="#localizacao">Horários e zonas</a>
       </div>
       <div class="footer-col">
         <h4>Pedidos</h4>
         <span>Av. 24 de Julho, nº 1420</span>
-        <span>Todos os dias · 11h00 – 22h00</span>
+        <span>Todos os dias, 11h00 – 22h00</span>
         <a href="#" class="js-general-whatsapp" target="_blank" rel="noopener noreferrer">+258 83 475 1328</a>
       </div>
     </div>
-    <div class="container footer-giant" aria-hidden="true">SABOR DA BAÍA</div>
     <div class="container footer-bottom">
-      <p>© <span id="currentYear"></span> Sabor da Baía — Todos os direitos reservados.</p>
-      <p>Preços em Meticais (MT), IVA incluído.</p>
+      <p>© <span id="currentYear"></span> Sabor da Baía</p>
+      <p>Preços em Meticais (MT), IVA incluído</p>
     </div>
   </footer>
 
@@ -616,12 +555,12 @@
   <div class="mobile-cart-bar" id="mobileCartBar" hidden>
     <button type="button" id="mobileOpenCartBtn">
       <span class="mc-count" id="mobileCartCount">0</span>
-      <span class="mc-label"><i data-solar="bag-4-bold"></i> Ver Pedido</span>
+      <span class="mc-label"><i data-solar="bag-4-bold"></i> Ver pedido</span>
       <strong id="mobileCartTotal">0 MT</strong>
     </button>
   </div>
 
-  <!-- Botão flutuante WhatsApp (aparece após scroll) -->
+  <!-- Botão flutuante WhatsApp -->
   <a
     href="#"
     class="fab-wa js-general-whatsapp"
@@ -634,11 +573,11 @@
     <span data-solar="chat-round-call-bold"></span>
   </a>
 
-  <!-- DRAWER LATERAL: Personalização de prato (estilo MODE.) -->
+  <!-- Drawer lateral: personalização de prato -->
   <div class="backdrop" id="dishModalBackdrop" hidden>
-    <aside class="side-drawer dish-drawer" id="dishModal" role="dialog" aria-modal="true" aria-labelledby="modalDishTitle">
+    <aside class="side-drawer" id="dishModal" role="dialog" aria-modal="true" aria-labelledby="modalDishTitle">
       <div class="drawer-top">
-        <span class="drawer-kicker" id="modalMetaLine">Na Brasa · 1 pessoa</span>
+        <span class="drawer-kicker" id="modalMetaLine">Na brasa · 1 pessoa</span>
         <button type="button" class="icon-btn" id="closeDishModalBtn" aria-label="Fechar">
           <span data-solar="close-circle-bold"></span>
         </button>
@@ -647,7 +586,7 @@
       <div class="drawer-scroll">
         <div class="dish-drawer-hero">
           <img id="modalDishImage" src="" alt="" />
-          <div class="drawer-badges" id="modalDishBadges"></div>
+          <div id="modalDishBadges" hidden></div>
         </div>
 
         <div class="dish-drawer-head">
@@ -656,7 +595,6 @@
         </div>
         <p class="dish-drawer-desc" id="modalDishDescription"></p>
 
-        <!-- Spec grid hairline (MODE.) -->
         <div class="spec-grid spec-drawer">
           <div>
             <small>Categoria</small>
@@ -679,7 +617,7 @@
           </fieldset>
 
           <fieldset class="opt-group" id="spiceFieldset" hidden>
-            <legend>Nível de Piri-Piri</legend>
+            <legend>Nível de piri-piri</legend>
             <div class="spice-pills" id="spiceList"></div>
           </fieldset>
 
@@ -690,13 +628,14 @@
 
           <div class="opt-group">
             <label for="dishNotesInput" class="opt-label">
-              <span data-solar="notes-bold"></span> Observações para a cozinha
+              <span class="icon-box" data-solar="notes-bold"></span>
+              <span>Observações para a cozinha</span>
             </label>
             <textarea
               id="dishNotesInput"
               rows="2"
               maxlength="180"
-              placeholder="Ex.: sem cebola, molho à parte, bem passado…"
+              placeholder="Sem cebola, molho à parte"
             ></textarea>
           </div>
         </form>
@@ -704,7 +643,7 @@
 
       <div class="drawer-foot">
         <div class="drawer-foot-row">
-          <div class="pill-stepper">
+          <div class="qty-stepper">
             <button type="button" id="modalQtyMinus" aria-label="Diminuir">
               <span data-solar="minus-circle-bold"></span>
             </button>
@@ -714,12 +653,12 @@
             </button>
           </div>
 
-          <button type="button" class="btn btn-crimson flex-1" id="modalAddToCartBtn">
-            <span data-solar="bag-check-bold"></span>
-            Adicionar · <span id="modalTotalPrice">0 MT</span>
+          <button type="button" class="btn btn-primary flex-1" id="modalAddToCartBtn">
+            <span class="icon-box" data-solar="bag-check-bold"></span>
+            <span>Adicionar · <span id="modalTotalPrice">0 MT</span></span>
           </button>
 
-          <button type="button" class="icon-wa-round" id="modalDirectWaBtn" aria-label="Pedir só este prato no WhatsApp" title="WhatsApp directo">
+          <button type="button" class="icon-wa-dry" id="modalDirectWaBtn" aria-label="Pedir só este prato no WhatsApp" title="WhatsApp directo">
             <span data-solar="chat-round-call-bold"></span>
           </button>
         </div>
@@ -727,12 +666,12 @@
     </aside>
   </div>
 
-  <!-- DRAWER LATERAL: Carrinho & Envio WhatsApp -->
+  <!-- Drawer lateral: carrinho e envio WhatsApp -->
   <div class="backdrop" id="cartDrawerBackdrop" hidden>
-    <aside class="side-drawer cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <aside class="side-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
       <div class="drawer-top">
         <div>
-          <h2 id="cartDrawerTitle">O Seu Pedido</h2>
+          <h2 id="cartDrawerTitle">O seu pedido</h2>
           <p class="drawer-sub">Finalize numa única mensagem no WhatsApp</p>
         </div>
         <button type="button" class="icon-btn" id="closeCartBtn" aria-label="Fechar pedido">
@@ -744,48 +683,51 @@
         <div class="cart-empty" id="cartEmptyState">
           <div class="empty-ico" data-solar="bag-4-bold"></div>
           <h3>O seu saco está vazio</h3>
-          <p>Explore o nosso cardápio de sabores moçambicanos e adicione os pratos que deseja encomendar.</p>
-          <button type="button" class="btn btn-crimson" id="browseMenuFromEmptyBtn">Ver Cardápio</button>
+          <p>Explore o cardápio e adicione os pratos que deseja encomendar.</p>
+          <button type="button" class="btn btn-primary" id="browseMenuFromEmptyBtn">Ver cardápio</button>
         </div>
 
         <div id="cartFilledContent" hidden>
           <div class="cart-items" id="cartItemsList"></div>
 
           <button type="button" class="clear-btn" id="clearCartBtn">
-            <span data-solar="trash-bin-trash-bold"></span> Limpar pedido
+            <span class="icon-box" data-solar="trash-bin-trash-bold"></span>
+            <span>Limpar pedido</span>
           </button>
 
           <div class="checkout-block">
             <h3>Modalidade de recepção</h3>
             <div class="seg-track" role="radiogroup" aria-label="Recepção">
               <button type="button" class="seg-btn active" id="modeDeliveryBtn" role="radio" aria-checked="true">
-                <span data-solar="delivery-bold"></span> Entrega
+                <span class="icon-box" data-solar="delivery-bold"></span>
+                <span>Entrega</span>
               </button>
               <button type="button" class="seg-btn" id="modePickupBtn" role="radio" aria-checked="false">
-                <span data-solar="shop-2-bold"></span> Levantamento
+                <span class="icon-box" data-solar="shop-2-bold"></span>
+                <span>Levantamento</span>
               </button>
             </div>
           </div>
 
           <form class="checkout-form" id="checkoutForm" novalidate>
             <div class="field">
-              <label for="customerName">O seu nome *</label>
-              <input type="text" id="customerName" placeholder="Ex.: Ana Mondlane" autocomplete="name" required />
+              <label for="customerName">Nome</label>
+              <input type="text" id="customerName" placeholder="Ana Mondlane" autocomplete="name" required />
             </div>
 
             <div class="field">
               <label for="customerPhone">Contacto telefónico (opcional)</label>
-              <input type="tel" id="customerPhone" placeholder="Ex.: 84 123 4567" autocomplete="tel" />
+              <input type="tel" id="customerPhone" placeholder="84 123 4567" autocomplete="tel" />
             </div>
 
             <div id="deliveryFields">
               <div class="field">
-                <label for="deliveryZone">Bairro *</label>
+                <label for="deliveryZone">Bairro</label>
                 <select id="deliveryZone"></select>
               </div>
               <div class="field">
-                <label for="deliveryAddress">Endereço / Ponto de referência *</label>
-                <textarea id="deliveryAddress" rows="2" placeholder="Ex.: Av. Julius Nyerere, prédio branco, 2º andar"></textarea>
+                <label for="deliveryAddress">Endereço e ponto de referência</label>
+                <textarea id="deliveryAddress" rows="2" placeholder="Av. Julius Nyerere, prédio branco, 2º andar"></textarea>
               </div>
             </div>
 
@@ -800,7 +742,8 @@
                 </select>
               </div>
               <p class="pickup-note">
-                <span data-solar="map-point-bold"></span> Av. 24 de Julho, nº 1420 — Polana Cimento
+                <span class="icon-box" data-solar="map-point-bold"></span>
+                <span>Av. 24 de Julho, nº 1420 — Polana Cimento</span>
               </p>
             </div>
 
@@ -821,13 +764,13 @@
             </div>
 
             <div class="field" id="cashChangeField" hidden>
-              <label for="cashChangeFor">Troco para quanto? (opcional)</label>
-              <input type="text" id="cashChangeFor" placeholder="Ex.: 1 000 MT" />
+              <label for="cashChangeFor">Troco para quanto (opcional)</label>
+              <input type="text" id="cashChangeFor" placeholder="1 000 MT" />
             </div>
 
             <div class="field">
               <label for="orderGeneralNote">Nota geral (opcional)</label>
-              <input type="text" id="orderGeneralNote" placeholder="Ex.: talheres extra, tocar à campainha…" />
+              <input type="text" id="orderGeneralNote" placeholder="Talheres extra, tocar à campainha" />
             </div>
 
             <p class="form-err" id="checkoutError" role="alert" hidden></p>
@@ -835,12 +778,13 @@
 
           <details class="wa-preview">
             <summary>
-              <span data-solar="chat-round-dots-bold"></span>
-              Pré-visualizar mensagem do WhatsApp
+              <span class="icon-box" data-solar="chat-round-dots-bold"></span>
+              <span>Pré-visualizar mensagem do WhatsApp</span>
             </summary>
             <pre id="waMessagePreview"></pre>
             <button type="button" class="copy-btn" id="copyMessageBtn">
-              <span data-solar="copy-bold"></span> Copiar mensagem
+              <span class="icon-box" data-solar="copy-bold"></span>
+              <span>Copiar mensagem</span>
             </button>
           </details>
         </div>
@@ -852,15 +796,15 @@
           <div id="deliveryFeeRow"><span>Taxa de entrega</span><span id="cartDeliveryFeeValue">0 MT</span></div>
           <div class="grand"><span>Total estimado</span><strong id="cartGrandTotalValue">0 MT</strong></div>
         </div>
-        <button type="button" class="btn btn-emerald btn-block" id="sendWhatsappOrderBtn">
-          <span data-solar="chat-round-call-bold"></span>
-          Enviar Pedido pelo WhatsApp
+        <button type="button" class="btn btn-whatsapp btn-block" id="sendWhatsappOrderBtn">
+          <span class="icon-box" data-solar="chat-round-call-bold"></span>
+          <span>Enviar pedido pelo WhatsApp</span>
         </button>
       </div>
     </aside>
   </div>
 
-  <!-- MODAL TOAST: Filtrar Cardápio -->
+  <!-- Modal toast: filtrar cardápio -->
   <div class="filter-toast-backdrop" id="filterModalBackdrop" hidden>
     <div
       class="filter-toast-modal"
@@ -872,7 +816,7 @@
       <div class="filter-toast-handle" aria-hidden="true"></div>
       <div class="filter-toast-head">
         <div>
-          <h3 id="filterModalTitle">Filtrar Cardápio</h3>
+          <h3 id="filterModalTitle">Filtrar cardápio</h3>
           <p>Escolha a categoria ou destaque desejado</p>
         </div>
         <button type="button" class="icon-btn" id="closeFilterModalBtn" aria-label="Fechar filtros">
@@ -899,9 +843,9 @@
       </div>
 
       <div class="filter-toast-foot">
-        <button type="button" class="btn btn-outline-ink" id="resetModalFiltersBtn">Limpar</button>
-        <button type="button" class="btn btn-crimson flex-1" id="applyModalFiltersBtn">
-          <span data-solar="check-circle-bold"></span>
+        <button type="button" class="btn btn-outline" id="resetModalFiltersBtn">Limpar</button>
+        <button type="button" class="btn btn-primary flex-1" id="applyModalFiltersBtn">
+          <span class="icon-box" data-solar="check-circle-bold"></span>
           <span id="applyFilterBtnText">Ver 10 pratos</span>
         </button>
       </div>
